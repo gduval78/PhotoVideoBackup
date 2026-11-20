@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """Android launcher icon + Play Store icon + feature graphic, derived from the iOS artwork.
 
-The iOS icon (PhotoVideoBackup/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png) shows the vault AND an
+The iOS icon (IOS/PhotoVideoBackup/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png) shows the vault AND an
 iPhone; the Android assets use only the vault (a crop). Outputs:
   app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png   adaptive icon foreground (432 px, vault in the safe zone)
   app/src/main/res/values/ic_launcher_background.xml           adaptive icon background colour
   store/icon-512.png                                           Play Store icon
   store/feature-graphic-1024x500.png                           Play Store feature graphic
-Run from the repo root:  python3 android/tools/make_icons.py
+Run from the repo root:  python3 Android/tools/make_icons.py
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "PhotoVideoBackup/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
-RES = ROOT / "android/app/src/main/res"
-STORE = ROOT / "android/store"
+SRC = ROOT / "IOS/PhotoVideoBackup/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+RES = ROOT / "Android/app/src/main/res"
+STORE = ROOT / "Android/store"
 STORE.mkdir(exist_ok=True)
 
 art = Image.open(SRC).convert("RGB")

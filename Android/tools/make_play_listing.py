@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Google Play listing (8 languages + zh-TW derived) -> android/store/play_listing.json.
+"""Google Play listing (8 languages + zh-TW derived) -> Android/store/play_listing.json.
 Play limits: title 30, short description 80, full description 4000. Source of truth for the texts: this file."""
 import json, pathlib
 

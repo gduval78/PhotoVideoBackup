@@ -22,7 +22,7 @@ test-all:
 	  | grep -E "(Test Suite|Test Case|passed|failed|error|\*\* TEST)" \
 	  | sed 's/^/  /'
 
-# Live SMB round-trip against a real NAS. Requires nas-test-config.json at the repo root
+# Live SMB round-trip against a real NAS. Requires nas-test-config.json in IOS/
 # (gitignored) and a reachable NAS; the test skips itself if the file is absent. Kept out of
 # test-all via -skip-testing, which is the real hermetic boundary.
 #
@@ -36,7 +36,7 @@ test-nas:
 	  | grep -E "(Test Suite|Test Case|passed|failed|error|\*\* TEST)" \
 	  | sed 's/^/  /'
 # Live WebDAV / Nextcloud round-trip (self-signed TLS, chunked upload). Needs webdav-test-config.json at the
-# repo root (gitignored) — e.g. a throwaway Docker Nextcloud behind a self-signed proxy. Simulator, like test-nas.
+# IOS/ folder (gitignored) — e.g. a throwaway Docker Nextcloud behind a self-signed proxy. Simulator, like test-nas.
 test-webdav:
 	xcodebuild test \
 	  -scheme $(SCHEME) \

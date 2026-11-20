@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE))
 import hant_convert as h
 
 for f in ("Localizable", "InfoPlist"):
-    p = ROOT / f"PhotoVideoBackup/Resources/{f}.xcstrings"
+    p = ROOT / f"IOS/PhotoVideoBackup/Resources/{f}.xcstrings"
     d = json.loads(p.read_text(encoding="utf-8"))
     refs = [(v["localizations"], v["localizations"]["zh-Hans"]["stringUnit"]["value"])
             for v in d["strings"].values() if "zh-Hans" in v.get("localizations", {})]

@@ -9,7 +9,7 @@ A plain build refreshes the current version's snapshot unless frozen; `--snapsho
 Content: Documentation/site/<lang>.py (en, fr, de, es, it, pt, zh, ru); each file defines UI (site labels), GUIDE (sections) and PRIVACY.
 A section = (id, title, [blocks]); block = ("p", html) | ("ul", [html…]) | ("ol", [html…]) | ("note", html) | ("fig", image, caption) | ("table", [headers], [[cells]…]).
 The script REFUSES a language whose structure (sections, number and kind of blocks) differs from English, or that lacks a UI key.
-The support address is read from PhotoVideoBackup/App/AppConstants.swift: a single source.
+The support address is read from IOS/PhotoVideoBackup/App/AppConstants.swift: a single source.
 Generated at the root: en/ fr/ de/ es/ it/ pt/ zh-Hans/ zh-Hant/ ru/ ja/ ko/ hi/ ar/, assets/, index.html, privacy-policy.html. Images are in images/.
 """
 import html, importlib.util, re, shutil, sys
@@ -31,7 +31,7 @@ def load(code: str):
 
 
 def support_email() -> str:
-    s = (ROOT / "PhotoVideoBackup/App/AppConstants.swift").read_text()
+    s = (ROOT / "IOS/PhotoVideoBackup/App/AppConstants.swift").read_text()
     return re.search(r'static let supportEmail\s*=\s*"([^"]+)"', s).group(1)
 
 

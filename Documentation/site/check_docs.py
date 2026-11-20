@@ -7,7 +7,7 @@ What it checks (build_site.py runs it after generating the site):
 
 1. VERSION LINE — every language's UI["version_line"] names the current major.minor of the iOS app
    (MARKETING_VERSION in the Xcode project) and of the Android app (appVersion in
-   android/app/build.gradle.kts). A guide that says "2.6" while the app is 2.7 is an ERROR.
+   Android/app/build.gradle.kts). A guide that says "2.6" while the app is 2.7 is an ERROR.
 2. SCREENSHOTS EXIST — every ("fig", name, …) block of the English guide has images/<name>.png. ERROR if missing.
 3. SCREENSHOTS ARE DATED — images/manifest.json records, for each screenshot, the app version it is accurate
    for ("version") and what it shows ("note"). A screenshot with no entry is an ERROR; one whose version is
@@ -34,12 +34,12 @@ def load(code):
 
 
 def ios_version():
-    s = (ROOT / "PhotoVideoBackup.xcodeproj/project.pbxproj").read_text()
+    s = (ROOT / "IOS/PhotoVideoBackup.xcodeproj/project.pbxproj").read_text()
     return sorted(set(re.findall(r"MARKETING_VERSION = ([0-9.]+);", s)))[-1]
 
 
 def android_version():
-    s = (ROOT / "android/app/build.gradle.kts").read_text()
+    s = (ROOT / "Android/app/build.gradle.kts").read_text()
     return re.search(r'val appVersion\s*=\s*"([0-9.]+)"', s).group(1)
 
 

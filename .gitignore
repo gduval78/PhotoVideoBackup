@@ -21,9 +21,9 @@ nas-test-config.json
 # Android
 .gradle/
 local.properties
-android/keystore/
-android/keystore.properties
-android/dist/
+Android/keystore/
+Android/keystore.properties
+Android/dist/
 *.jks
 webdav-test-config.json
 pcloud-config.json

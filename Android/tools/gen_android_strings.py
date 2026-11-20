@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generates app/src/main/res/values*/strings.xml for the 8 languages of the app.
 
-Source of truth for the shared strings is the iOS catalog (PhotoVideoBackup/Resources/Localizable.xcstrings, English
+Source of truth for the shared strings is the iOS catalog (IOS/PhotoVideoBackup/Resources/Localizable.xcstrings, English
 literal = key): an Android string name is mapped to the iOS key it reuses (REUSED), so a wording fixed on iOS is fixed
 on Android on the next run. Strings that only exist on Android are written here once, in all 8 languages (EXTRA).
 
-Run from the repo root:  python3 android/tools/gen_android_strings.py
+Run from the repo root:  python3 Android/tools/gen_android_strings.py
 Checks that every R.string.* referenced by the Kotlin code is defined, and that every language has every string.
 """
 import json, re, sys
@@ -13,9 +13,9 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
-XCSTRINGS = ROOT / "PhotoVideoBackup/Resources/Localizable.xcstrings"
-RES = ROOT / "android/app/src/main/res"
-KOTLIN = ROOT / "android/app/src/main/kotlin"
+XCSTRINGS = ROOT / "IOS/PhotoVideoBackup/Resources/Localizable.xcstrings"
+RES = ROOT / "Android/app/src/main/res"
+KOTLIN = ROOT / "Android/app/src/main/kotlin"
 
 # iOS xcstrings language -> Android resource folder
 LANGS = {"en": "values", "fr": "values-fr", "de": "values-de", "es": "values-es",
