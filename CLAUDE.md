@@ -48,9 +48,9 @@ When adding a new user-facing string:
   - Major redesign → increment major: `1.1.0` → `2.0.0`
 - Always increment `CURRENT_PROJECT_VERSION` (build number) by 1 at the same time.
 
-## Documentation maintenance — checklist for every feature session
+## Documentation maintenance — checklist for every build delivered
 
-**After any feature or UI change, always do the following before closing the session:**
+**At each build delivered (TestFlight / closed test / store), do the following. During development the guide and the support knowledge do not need to be up to date (Gérard's rule, 2026-11-20, see `../CLAUDE.md`):**
 
 1. **Update `Documentation/site/en.py`, then the 7 other languages** (`fr de es it pt zh ru` — same sections/blocks, button names taken from `Localizable.xcstrings`), and run `build_site.py` (it fails if a language drifts). Version line is in each file's `UI["version_line"]`. The user cannot do this without reading the code; you can.
 2. **Update the privacy policy** (`PRIVACY` in each language file) if the app starts touching new data or the network.
