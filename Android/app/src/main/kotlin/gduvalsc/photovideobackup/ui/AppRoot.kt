@@ -2,9 +2,18 @@ package gduvalsc.photovideobackup.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FolderOpen
@@ -28,6 +37,18 @@ import gduvalsc.photovideobackup.Prefs
 import gduvalsc.photovideobackup.Pro
 import gduvalsc.pvb.core.ProfileRules
 import gduvalsc.photovideobackup.R
+
+/** Widest a screen's content gets: on a tablet it is centred instead of stretched to the bezels. */
+private val MaxContentWidth = 640.dp
+
+/** Centres [content] in a column at most [MaxContentWidth] wide, clear of side cutouts. */
+@Composable
+private fun CenteredContent(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Box(
+        modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)),
+        contentAlignment = Alignment.TopCenter,
+    ) { Box(Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) { content() } }
+}
 
 private enum class Tab { BACKUP, BROWSE, HISTORY, SETTINGS }
 
@@ -53,7 +74,9 @@ fun AppRoot() {
     Surface(Modifier.fillMaxSize()) {
         val p = page
         if (p != null) {
-            Box(Modifier.fillMaxSize().statusBarsPadding()) {
+            // Edge-to-edge: protect the top AND the bottom (3-button / gesture bar), otherwise the
+            // page's last button sits under the system navigation (TestCircle report, 2026-11-20).
+            CenteredContent(Modifier.statusBarsPadding().navigationBarsPadding()) {
                 when (p) {
                     Page.Welcome -> OnboardingScreen { Prefs.onboardingDone = true; page = null }
                     Page.Paywall -> PaywallScreen { page = null }
@@ -76,7 +99,7 @@ fun AppRoot() {
                     }
                 },
             ) { inner: PaddingValues ->
-                Box(Modifier.padding(inner).statusBarsPadding()) {
+                CenteredContent(Modifier.padding(inner).statusBarsPadding()) {
                     when (tab) {
                         Tab.BACKUP -> BackupsScreen(
                             onPaywall = { page = Page.Paywall },

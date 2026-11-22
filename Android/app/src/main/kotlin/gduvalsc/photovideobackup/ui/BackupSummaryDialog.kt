@@ -37,6 +37,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -63,12 +69,8 @@ private class SummaryNode(val icon: ImageVector, val kind: Int, val name: String
 @Composable
 fun BackupSummaryDialog(profile: BackupProfile, conn: ProfileConnection?, onDismiss: () -> Unit, onStart: () -> Unit) {
     val context = LocalContext.current
-    // The dialog window gets no system-bar insets: read the navigation bar height from the activity's view.
-    val view = androidx.compose.ui.platform.LocalView.current
-    val navBar = with(androidx.compose.ui.platform.LocalDensity.current) {
-        (androidx.core.view.ViewCompat.getRootWindowInsets(view)
-            ?.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars())?.bottom ?: 0).toDp()
-    }
+    // The dialog window fits the system bars itself (decorFitsSystemWindows = true): a manual inset read
+    // from the activity was wrong on tablets with a taskbar and hid the bottom button (Lenovo, 2026-11-22).
     val sourceName = if (profile.source.isGallery) stringResource(R.string.gallery)
         else Prefs.sources.firstOrNull { it.id == profile.source.sourceId }?.name ?: "—"
     val source = SummaryNode(
@@ -93,23 +95,34 @@ fun BackupSummaryDialog(profile: BackupProfile, conn: ProfileConnection?, onDism
         SummaryNode(Icons.Default.BatteryChargingFull, R.string.power, stringResource(R.string.power_bank_or_charger), warning = !ok)
     } else null
 
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    // Drawn inside the activity (not in a Dialog window): a dialog window gets no system-bar insets, so on
+    // a tablet with a taskbar the bottom button was hidden. The host screen already pads the system bars.
+    androidx.activity.compose.BackHandler(onBack = onDismiss)
+    run {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Scaffold(
+                contentWindowInsets = WindowInsets(0),
                 topBar = {
                     TopAppBar(
+                        windowInsets = WindowInsets(0),
                         title = { Text(stringResource(R.string.ready_to_back_up)) },
                         navigationIcon = { IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, stringResource(R.string.cancel)) } },
                     )
                 },
                 bottomBar = {
                     Surface(tonalElevation = 3.dp) {
-                        Button(onClick = onStart, Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp + navBar)) { Text(stringResource(R.string.start_backup)) }
+                        androidx.compose.foundation.layout.Box(
+                            Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Button(onClick = onStart, Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)) { Text(stringResource(R.string.start_backup)) }
+                        }
                     }
                 },
             ) { pad ->
+                androidx.compose.foundation.layout.Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(
-                    Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                    Modifier.widthIn(max = 640.dp).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     Text(profile.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -122,6 +135,7 @@ fun BackupSummaryDialog(profile: BackupProfile, conn: ProfileConnection?, onDism
                         if (power.warning) Warn(R.string.not_charging_warning)
                     }
                     if (dests.any { it.warning }) Warn(R.string.dest_on_device_warning)
+                }
                 }
             }
         }
