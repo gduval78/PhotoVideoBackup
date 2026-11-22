@@ -1,6 +1,6 @@
 # 2.8.0 — pCloud destination (planned)
 
-Status: **spec only, nothing implemented** (2026-11-19). Sits with WebDAV and S3 in the 2.8.0 "remote destinations" wave. Same rule as ever: iOS and Android carry the same features under the same number.
+Status: **spec only, nothing implemented** (2026-11-19). **Decision (Gérard, 2026-11-22): pCloud is served through the generic WebDAV server target** (already validated on iOS against a real EU account, see `WebDAV-2.8.0.md`); the dedicated API target below is **not pursued for now**. Open risks of this route: **multi-GB videos** (only a 13 MB file was tried; pCloud's own help says WebDAV is not suited to large transfers) and **Android on a real pCloud account** (not tried). Sits with WebDAV and S3 in the 2.8.0 "remote destinations" wave. Same rule as ever: iOS and Android carry the same features under the same number.
 
 Goal: a profile destination `.pcloud` so a user can back up to their pCloud account (US or EU data centre) from the iPhone — no desktop app, no mounted drive. **Pro**, like the NAS.
 
