@@ -47,7 +47,7 @@ When adding a new user-facing string:
   - New feature → increment minor: `1.0.1` → `1.1.0`
   - Major redesign → increment major: `1.1.0` → `2.0.0`
 - Always increment `CURRENT_PROJECT_VERSION` (build number) by 1 at the same time.
-- **Patch releases and parity (Gérard's rule, 2026-11-22).** A patch release (x.y.z, z > 0) is shipped **only on the platform that has a fix**: no iOS 2.8.1 identical to 2.8.0, no empty alignment release. The next patch on either platform is numbered **z = max(iOS z, Android z) + 1**, so both platforms never reuse a number for different content (e.g. Android 2.8.1 ships tablet/insets fixes; the next iOS fix is then 2.8.2). The "same features for x.y" rule is unchanged: it applies to minor/major versions, not to patches.
+- **Patch releases and parity (Gérard's rule, 2026-11-22).** A patch release (x.y.z, z > 0) is shipped **only on the platform that has a fix**: no iOS 2.8.1 identical to 2.8.0, no empty alignment release. The next patch on either platform is numbered **z = max(iOS z, Android z) + 1**, so both platforms never reuse a number for different content (e.g. if Android has shipped 2.8.1, the next iOS fix is 2.8.2). Minor fixes (e.g. the Android insets/tablet-width fixes of 2026-11-22, commit 88f801d) are **not** shipped alone: they wait for the next release.. The "same features for x.y" rule is unchanged: it applies to minor/major versions, not to patches.
 
 ## Documentation maintenance — checklist for every build delivered
 
