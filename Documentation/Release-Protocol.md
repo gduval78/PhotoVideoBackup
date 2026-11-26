@@ -65,6 +65,8 @@ Pour **chaque** fonction :
 ☐ Porte : site généré (racine + instantané de la version) et commité, politique de confidentialité en ligne, notes de version prêtes.
 
 ## Phase 5 — Release de TEST
+> Depuis le 26/11/2026, les archives, AAB, envois TestFlight / Play et fiches des stores passent par fastlane (agent `release`) : voir `DEV/_regles/livraison.md`. Les étapes ci-dessous disent **quoi** faire ; fastlane dit **comment**.
+
 ### iOS — TestFlight
 1. 🤝 Gérard dit « prépare la build de test » (c'est le signal ; sinon pas de bump).
 2. 🤖 Bump `MARKETING_VERSION` + `CURRENT_PROJECT_VERSION` (Debug **et** Release), ligne dans le changelog de `CLAUDE.md`, `UI["version_line"]`.
