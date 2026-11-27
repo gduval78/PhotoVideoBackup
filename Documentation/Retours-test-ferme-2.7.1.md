@@ -54,6 +54,10 @@ New-backup screen: while **Create** is disabled, show under it
 **"To create this backup, choose what to back up and at least one destination."**
 (If Create also depends on something else, e.g. a name, report it instead of inventing another wording.)
 
+## 5. Diagnostic log shown twice (added 2026-11-27)
+On iOS the log was listed in History and in Settings (Android: Settings only). It is now in Settings only; its screen
+gets a **"Clear"** button (existing string), replacing the swipe-to-delete that only existed in History.
+
 ## Translations
 All new strings in the 12 languages (fr de es it pt zh-Hans ru ja ko hi ar + zh-Hant derived by
 `regen_hant.py`) in `IOS/PhotoVideoBackup/Resources/Localizable.xcstrings`. Android reuses them through

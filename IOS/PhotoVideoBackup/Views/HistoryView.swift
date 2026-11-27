@@ -4,7 +4,6 @@ import UIKit
 struct HistoryView: View {
     @Environment(DashboardViewModel.self) private var viewModel
     @State private var showClearConfirmation = false
-    @State private var logFileSize: Int64? = nil   // nil = file absent
 
     var body: some View {
         List {
@@ -21,30 +20,6 @@ struct HistoryView: View {
                     }
                 }
             }
-
-            if let size = logFileSize {
-                Section("Diagnostic") {
-                    NavigationLink {
-                        DiagnosticLogView()
-                    } label: {
-                        HStack {
-                            Label("pvb_diagnostic.log", systemImage: "doc.text")
-                            Spacer()
-                            Text(size.formatted(.byteCount(style: .file)))
-                                .foregroundStyle(.secondary)
-                                .font(.caption)
-                        }
-                    }
-                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                        Button(role: .destructive) {
-                            deleteLog()
-                        } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
-                    }
-                }
-            }
-
         }
         .navigationTitle("History")
         .navigationDestination(for: BackupSession.self) { session in
@@ -67,19 +42,6 @@ struct HistoryView: View {
         } message: {
             Text("Session records are removed. Files on your SSD are not affected.")
         }
-        .onAppear { refreshLogInfo() }
-    }
-
-    private func refreshLogInfo() {
-        let url = DiagnosticLog.logURL
-        guard let vals = try? url.resourceValues(forKeys: [.fileSizeKey]),
-              let size = vals.fileSize else { logFileSize = nil; return }
-        logFileSize = Int64(size)
-    }
-
-    private func deleteLog() {
-        try? FileManager.default.removeItem(at: DiagnosticLog.logURL)
-        logFileSize = nil
     }
 }
 
@@ -98,6 +60,13 @@ struct DiagnosticLogView: View {
         .navigationTitle("Diagnostic Log")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Clear", role: .destructive) {
+                    try? FileManager.default.removeItem(at: DiagnosticLog.logURL)
+                    content = ""
+                }
+                .disabled(content.isEmpty)
+            }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
                     sendByMail()
