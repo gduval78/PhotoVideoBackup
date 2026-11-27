@@ -45,7 +45,7 @@ GUIDE = [
         ("note", "Escolha um hub com <b>entrada de carregamento (PD)</b> USB-C e um power bank com saída USB-C PD (30 W ou mais é confortável com dois SSD). No Android, um hub OTG com entrada de alimentação funciona da mesma forma. Nas definições da cópia, ative <b>Executar só com alimentação</b>: a cópia não arranca se o telemóvel não estiver a carregar (não distingue um power bank de um carregador)."),
     ]),
     ("start", "Primeiro arranque e permissões", [
-        ("p", "Um ecrã de boas-vindas apresenta a aplicação e cinco montagens típicas — do simples telemóvel → SSD até um NAS acedido por VPN. Toque em <b>Começar</b>."),
+        ("p", "Um ecrã de boas-vindas apresenta a app numa frase — copiar as suas fotos e vídeos para o armazenamento que escolher, com cada cópia verificada — e cinco vantagens: escolhe o destino (SSD externo, cartão SD, NAS, servidor WebDAV ou pasta na nuvem), cada cópia é comparada com o original (SHA-256), nada é alguma vez substituído ou apagado, também a partir de cartões SD, DJI, Insta360, GoPro e mais, sem conta nem subscrição. Toque em <b>Começar</b>."),
         ("fig", "onboarding_simple", "A montagem mais simples: telemóvel → SSD."),
         ("ul", ["<b>iPhone / iPad</b>: permita o <b>acesso total</b> à biblioteca de fotos. Sem ele, a aplicação não consegue ler as suas fotos.", "<b>Android</b>: permita o acesso às suas fotos e vídeos. Permita também o acesso à <b>localização das fotos</b> — caso contrário o Android retira os dados GPS dos ficheiros que fornece e a cópia não seria o original. Permita as notificações para ser avisado no fim de uma cópia."]),
         ("note", "A aplicação só lê as suas fotos para as copiar. Não as modifica, não as partilha nem as envia para lado nenhum."),
@@ -98,7 +98,7 @@ GUIDE = [
             ["Ignorados", "Ficheiros que já lá estavam — normal e sem risco."],
             ["Falhados", "Ficheiros que não foi possível copiar (raro)."],
         ]),
-        ("p", "Uma falha vem de um cartão danificado, uma unidade cheia, uma ligação interrompida ou de um único ficheiro demasiado grande para o espaço livre — só esse ficheiro é assinalado e o resto continua. Liberte espaço ou volte a ligar e execute a cópia de novo: os ficheiros em falta são recuperados."),
+        ("p", "Uma falha vem de um cartão danificado, uma unidade cheia, uma ligação interrompida ou de um único ficheiro demasiado grande para o espaço livre — só esse ficheiro é assinalado e o resto continua. Liberte espaço ou volte a ligar e execute a cópia de novo: os ficheiros em falta são recuperados. O aviso indica também para onde foram os ficheiros (<b>Guardado em:</b> seguido dos destinos) e, quando o acesso às fotos é limitado, que só foram guardadas as fotos que selecionou."),
     ]),
     ("history", "Histórico e relatórios", [
         ("p", "O separador <b>Histórico</b> lista cada cópia: origem, destinos, estrutura de pastas, número de ficheiros e uma cor — verde para sucesso, laranja para <b>Parcial</b>, vermelho se houve falhas."),
@@ -181,6 +181,9 @@ GUIDE = [
         ("p", "<b>Que idiomas?</b> Inglês, francês, alemão, espanhol (neutro, para Espanha e América Latina), italiano, português (europeu), chinês simplificado, chinês tradicional, russo, japonês, coreano, hindi e árabe. A aplicação segue o idioma do telemóvel; pode forçar um em <b>Definições → Idioma</b>, sem reiniciar."),
         ("p", "<b>Posso fazer cópias para o pCloud?</b> Sim, através de WebDAV: utilize <code>https://ewebdav.pcloud.com/</code> (ou <code>https://webdav.pcloud.com/</code> para uma conta nos Estados Unidos), o e-mail e a palavra-passe da sua conta pCloud e uma pasta como <code>Backups</code>. Os duplicados são detetados como em qualquer destino. Os ficheiros são enviados de uma só vez, por isso, para vídeos grandes, um disco ou um NAS é mais fiável."),
         ("p", "<b>«O servidor recusou o tamanho deste ficheiro».</b> O servidor, ou um proxy à sua frente (nginx, Cloudflare…), limita o tamanho de um envio. Aumente o limite (no Nextcloud: <code>upload_max_filesize</code>, <code>post_max_size</code> e o tamanho de pedido do proxy), ou faça a cópia dos vídeos grandes para um disco ou um NAS. O Nextcloud e o ownCloud também aceitam envios por partes, que contornam o limite."),
+        ("p", "<b>Só algumas fotos foram guardadas.</b> A app só pode copiar o que o sistema lhe deixa ver. Se escolheu <b>Acesso limitado</b> no iPhone, ou <b>Selecionar fotos</b> no Android 14 ou posterior, só as fotos escolhidas são visíveis. O separador <b>Cópias</b> mostra então um cartão <b>Acesso limitado às fotos</b>, e o resumo no fim da cópia indica que só foram guardadas as fotos selecionadas. Toque em <b>Permitir acesso total</b>: no iPhone abre as Definições do sistema, onde escolhe o acesso total às Fotos; no Android volta a aparecer a janela de permissões, ou as definições do sistema da app se já não puder ser mostrada. Depois execute a cópia de novo: as fotos em falta são recolhidas."),
+        ("p", "<b>O botão Criar está cinzento.</b> Uma cópia precisa de algo para guardar e de pelo menos um destino. Uma linha sob o botão indica o que falta."),
+        ("p", "<b>Onde estão a política de privacidade e o registo de diagnóstico?</b> Em <b>Definições → Sobre</b>, a linha <b>Política de privacidade</b> abre a política (também está neste site). O <b>Registo de diagnóstico</b> está apenas nas <b>Definições</b>; no iPhone, o botão <b>Limpar</b> esvazia-o."),
     ]),
 ]
 
@@ -196,7 +199,7 @@ PRIVACY = {
             ("ul", ["<b>Nada chega até nós.</b> Os seus ficheiros só são escritos nos destinos que escolher.", "Se configurar um NAS, a aplicação liga-se a <b>esse servidor</b>, no endereço que introduziu, e a mais nenhum lado. A palavra-passe fica guardada na Keychain do iOS ou no Keystore do Android.", "O iOS ou o Android pode transferir as suas próprias fotos do iCloud ou do Google para que a aplicação as leia; é o sistema que o faz, para a sua conta.", "As compras são tratadas pela Apple ou pela Google. Não recebemos qualquer informação de pagamento.", "Se configurar um servidor WebDAV (Nextcloud, pCloud…), a app liga-se a <b>esse servidor</b>, no endereço que escreveu, e a mais nenhum sítio. A palavra-passe é guardada na Keychain do iOS ou no Android Keystore. Se optar por confiar no certificado de um servidor, apenas a sua impressão digital fica guardada no seu dispositivo."]),
         ]),
         ("Registo de diagnóstico", [
-            ("p", "A aplicação guarda no seu dispositivo um pequeno registo de diagnóstico, sem conteúdo pessoal. Só é enviado se decidir enviá-lo por e-mail ao suporte a partir da aplicação."),
+            ("p", "A aplicação guarda no seu dispositivo um pequeno registo de diagnóstico, sem conteúdo pessoal. Só é enviado se decidir enviá-lo por e-mail ao suporte a partir da aplicação. Encontra-se nas Definições (no iPhone, um botão <b>Limpar</b> esvazia-o)."),
         ]),
         ("Contacto com o suporte", [
             ("p", "Se escrever ao suporte, recebemos o que enviar — o seu endereço e a sua mensagem — e só o usamos para lhe responder."),

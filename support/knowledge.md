@@ -3,8 +3,8 @@
 Curated notes for the support agent. **Keep this file up to date at every store delivery** (see the "Documentation maintenance" checklist in CLAUDE.md): add each new feature, limit or known issue, with the version it appeared in.
 
 ## Versions
-- iPhone / iPad (and Apple-silicon Mac as "Designed for iPad"): store version 2.7.1; **2.8.0 (build 56) in TestFlight** — WebDAV, one backup editor (2.7.1 was: backup profiles, 12 languages; 2.7.1 adds the SD card → NAS templates).
-- Android: store/closed-test version 2.7.1; **2.8.0 (code 20800) in the closed test** (2.7.1 was: backup profiles, 12 languages; same version number as iOS; same engine and same features as iOS except iCloud Drive, which does not exist on Android).
+- iPhone / iPad (and Apple-silicon Mac as "Designed for iPad"): store version 2.7.1; **2.8.2 (build 58) in TestFlight** (2.8.1 was skipped) — the 2.8.0 features (WebDAV, one backup editor) plus limited-photo-access warning, "Saved to" line, Privacy Policy row, new welcome text (2.7.1 was: backup profiles, 12 languages; 2.7.1 adds the SD card → NAS templates).
+- Android: store/closed-test version 2.7.1; **2.8.2 (code 20802) in the closed test** (adds the same changes as iOS 2.8.2, plus the system-bar and tablet-width fixes; 2.8.0 was WebDAV) (2.7.1 was: backup profiles, 12 languages; same version number as iOS; same engine and same features as iOS except iCloud Drive, which does not exist on Android).
 - A backup started on one platform is recognised by the other (the hidden `.pvb-index.json` at each destination root is shared).
 
 ## Pro
@@ -31,6 +31,14 @@ Curated notes for the support agent. **Keep this file up to date at every store 
 - Verified on a Docker Nextcloud (self-signed) and a real pCloud WebDAV account. **Not validated**: Synology WebDAV Server, Hetzner, ownCloud, pCloud with 2FA by e-mail. pCloud's Crypto Folder is not reachable through WebDAV.
 - Browse lists every server (NAS or WebDAV) the same way and opens files by downloading them (no thumbnails); **LUT Grade works on every server** (download → grade → upload). A backup with a server is not readable by builds older than 2.8.0 (kept aside, not lost).
 - **A mistyped server address** (e.g. `ewebdav.pcloyd.com`) answers a redirect: the app says "The address redirects somewhere else. Check the server address." **A damaged or momentarily unreadable index** (`.pvb-index.json`) is read again (3 attempts); one that exists but cannot be read is never overwritten, and one that stays undecodable is kept as `.pvb-index.corrupt.json`.
+
+## Photo access, summary and welcome (iPhone / iPad and Android, 2.8.2 — TestFlight / closed test, store release to come)
+- **"Only a few of my photos were backed up" — first thing to check: limited photo access.** iPhone "Limited access" or Android 14+ "Select photos" lets the app see only the photos the user picked; before 2.8.2 the app did not say so. From 2.8.2, the Backups tab shows a **"Limited photo access"** card with an **"Allow full access"** button (iPhone: opens the system Settings, choose full access to Photos; Android: asks the permission again, or opens the app's system settings), the card disappears once access is full, and the end-of-backup summary says "Only the photos you selected were backed up (limited access)." On an older version, tell the user to open the system settings of the app and allow access to all photos, then run again (missing photos are picked up).
+- The end-of-backup summary has a **"Saved to:"** line listing the destinations.
+- Settings → About has a **Privacy Policy** row (opens the policy on the web site).
+- New welcome screen text (tagline + five arguments: destination of your choice, SHA-256-verified copies, nothing overwritten or deleted, SD cards / DJI / Insta360 / GoPro, no account no subscription). In the new-backup editor, a hint explains why **Create** is grey (what to back up and at least one destination).
+- iPhone: the **Diagnostic Log** is now only in Settings (no longer in History); its screen has a **Clear** button.
+- Android only: pages outside the tab bar no longer go under the 3-button / gesture bar; screens are centred and capped at 640 dp on tablets; "Ready to back up?" is no longer hidden by the gesture bar.
 
 ## Common situations
 - **"Not connected" source or destination after ejecting and reinserting a card or drive**: tap **Reconnect** (the system gives the app a new access each time a volume is mounted). Name and type are kept.
@@ -66,6 +74,7 @@ Curated notes for the support agent. **Keep this file up to date at every store 
 
 ## Fixed in a newer version (use with the rule "Suggest the update")
 Same version number on iOS and Android unless stated. "Fixed in X" = users of an older version should update.
+- **2.8.2** — limited photo access is now announced (a common cause of "only a few files backed up"); Android: system-bar overlap on 3-button navigation and wide tablets fixed.
 - **2.8.0** — the backup index of a NAS / destination reported "unreadable" once on a network hiccup: the read is now retried (and a damaged index is kept aside, never overwritten). New: WebDAV / Nextcloud / pCloud destinations (tester builds for now).
 - **2.7.1** — the Backups list could appear **empty** after installing a build over a profile list that used a template the build did not know (the data was intact): now read profile by profile and never lost. New: camera/SD → NAS templates, transfer badge, cloud folder detected from the folder; Android: *Run* opens a summary first (Android code 20707).
 - **2.7.0 (Android 20703–20704)** — Google Drive destination: duplicates when Drive's listing lagged behind (20703); a folder that differs only by capitalisation on exFAT drives ("Name already used", 20704).

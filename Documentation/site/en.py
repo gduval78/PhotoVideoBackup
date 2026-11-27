@@ -45,7 +45,7 @@ GUIDE = [
         ("note", "Choose a hub that has a USB-C <b>charging (PD) input</b>, and a power bank with USB-C PD output (30 W or more is comfortable with two SSDs). On Android, an OTG hub with power input works the same way. In the backup’s settings, turn on <b>Only run on power</b>: the backup then refuses to start unless the phone is charging (it cannot tell a power bank from a charger)."),
     ]),
     ("start", "First launch and permissions", [
-        ("p", "A welcome screen presents the app and five typical set-ups — from a simple phone → SSD to a NAS reached over a VPN. Tap <b>Get Started</b>."),
+        ("p", "A welcome screen presents the app in one sentence — copy your photos and videos to the storage you choose, every copy verified — and five strengths: your choice of destination (external SSD, SD card, NAS, WebDAV server or cloud folder), every copy checked against the original (SHA-256), nothing ever overwritten or deleted, also from SD cards, DJI, Insta360, GoPro and more, no account and no subscription. Tap <b>Get Started</b>."),
         ("fig", "onboarding_simple", "The simplest set-up: phone → SSD."),
         ("ul", ["<b>iPhone / iPad</b>: allow <b>Full Access</b> to your photo library. Without it the app cannot read your photos.", "<b>Android</b>: allow access to your photos and videos. Also allow access to the <b>location of your photos</b> — without it Android removes the GPS data from the files it hands over, and the backup would not be the original. Allow notifications so you are told when a backup ends."]),
         ("note", "The app only reads your photos in order to copy them. It never modifies, shares or uploads them anywhere."),
@@ -98,7 +98,7 @@ GUIDE = [
             ["Skipped", "Files that were already there — normal and safe."],
             ["Failed", "Files that could not be copied (rare)."],
         ]),
-        ("p", "A failure comes from a damaged card, a full drive, a connection that dropped, or one single file too large for the free space — only that file is reported and the rest continues. Free some space or reconnect, and run the backup again: the missing files are picked up."),
+        ("p", "A failure comes from a damaged card, a full drive, a connection that dropped, or one single file too large for the free space — only that file is reported and the rest continues. Free some space or reconnect, and run the backup again: the missing files are picked up. The banner also says where the files went (<b>Saved to:</b> followed by the destinations) and, when access to your photos is limited, that only the photos you selected were backed up."),
     ]),
     ("history", "History and reports", [
         ("p", "The <b>History</b> tab lists every backup: source, destinations, folder structure, number of files, and a colour — green for success, orange for <b>Partial</b>, red for failures."),
@@ -181,6 +181,9 @@ GUIDE = [
         ("p", "<b>Which languages?</b> English, French, German, Spanish (neutral, for Spain and Latin America), Italian, Portuguese (European), Simplified Chinese, Traditional Chinese, Russian, Japanese, Korean, Hindi and Arabic. The app follows the phone language; you can force one in <b>Settings → Language</b>, with no restart."),
         ("p", "<b>Can I back up to pCloud?</b> Yes, through WebDAV: use <code>https://ewebdav.pcloud.com/</code> (or <code>https://webdav.pcloud.com/</code> for an account in the United States), your pCloud e-mail and password, and a folder such as <code>Backups</code>. Duplicates are detected as with any destination. Files are sent in one piece, so for large videos a drive or a NAS is more reliable."),
         ("p", "<b>“The server refused this file size.”</b> The server, or a proxy in front of it (nginx, Cloudflare…), limits the size of an upload. Raise the limit (on Nextcloud: <code>upload_max_filesize</code>, <code>post_max_size</code> and the proxy’s body size), or back up large videos to a drive or a NAS. Nextcloud and ownCloud also accept uploads in pieces, which get around the limit."),
+        ("p", "<b>Only a few of my photos were backed up.</b> The app can only copy what the system lets it see. If you chose <b>Limited access</b> on iPhone, or <b>Select photos</b> on Android 14 or later, only the photos you picked are visible. The <b>Backups</b> tab then shows a <b>Limited photo access</b> card, and the end-of-backup summary says that only the selected photos were backed up. Tap <b>Allow full access</b>: on iPhone this opens the system Settings, where you choose full access to Photos; on Android the permission dialog appears again, or the app’s system settings if it can no longer be shown. Then run the backup again — the missing photos are picked up."),
+        ("p", "<b>The Create button is grey.</b> A backup needs something to back up and at least one destination. A line under the button tells you what is missing."),
+        ("p", "<b>Where are the privacy policy and the diagnostic log?</b> In <b>Settings → About</b>, the <b>Privacy Policy</b> row opens the policy (it is also on this site). The <b>Diagnostic Log</b> is in <b>Settings</b> only; on iPhone its <b>Clear</b> button empties it."),
     ]),
 ]
 
@@ -196,7 +199,7 @@ PRIVACY = {
             ("ul", ["<b>Nothing goes to us.</b> Your files are written only to the destinations you choose.", "If you configure a NAS, the app connects to <b>that server</b>, at the address you typed, and nowhere else. The password is kept in the iOS Keychain or the Android Keystore.", "iOS or Android may download your own iCloud or Google photos so the app can read them; this is done by the system, for your account.", "Purchases are handled by Apple or Google. We receive no payment information.", "If you configure a WebDAV server (Nextcloud, pCloud…), the app connects to <b>that server</b>, at the address you typed, and nowhere else. The password is kept in the iOS Keychain or the Android Keystore. If you choose to trust a server’s certificate, only its fingerprint is kept on your device."]),
         ]),
         ("Diagnostic log", [
-            ("p", "The app keeps a small diagnostic log on your device, with no personal content. It is sent only if you choose to e-mail it to support from the app."),
+            ("p", "The app keeps a small diagnostic log on your device, with no personal content. It is sent only if you choose to e-mail it to support from the app. It is found in Settings (on iPhone, a <b>Clear</b> button empties it)."),
         ]),
         ("Contact with support", [
             ("p", "If you write to support, we receive what you send — your address and your message — and use it only to answer you."),

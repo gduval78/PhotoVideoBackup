@@ -1,0 +1,84 @@
+<en-US>
+New in 2.8.2:
+• A warning when the app can only see some of your photos (limited access), with a button to allow full access.
+• The end-of-backup summary shows where the files were saved.
+• Privacy Policy link in Settings, clearer welcome screen.
+• Screens no longer hidden by the navigation bar; better layout on tablets.
+</en-US>
+<de-DE>
+Neu in 2.8.2:
+• Warnung, wenn die App nur einen Teil Ihrer Fotos sehen kann (eingeschränkter Zugriff), mit Schaltfläche für vollen Zugriff.
+• Die Zusammenfassung nach dem Backup zeigt, wo die Dateien gespeichert wurden.
+• Link zur Datenschutzerklärung in den Einstellungen, klarerer Willkommensbildschirm.
+• Bildschirme nicht mehr von der Navigationsleiste verdeckt; bessere Darstellung auf Tablets.
+</de-DE>
+<es-ES>
+Novedades de la 2.8.2:
+• Aviso cuando la app solo ve parte de tus fotos (acceso limitado), con un botón para permitir el acceso completo.
+• El resumen al final de la copia indica dónde se guardaron los archivos.
+• Enlace a la política de privacidad en Ajustes, pantalla de bienvenida más clara.
+• Pantallas que ya no tapa la barra de navegación; mejor diseño en tabletas.
+</es-ES>
+<fr-FR>
+Nouveautés de la 2.8.2 :
+• Avertissement quand l'app ne voit qu'une partie de vos photos (accès limité), avec un bouton pour autoriser l'accès complet.
+• Le récapitulatif de fin de sauvegarde indique où les fichiers ont été enregistrés.
+• Lien vers la politique de confidentialité dans les Réglages, écran d'accueil plus clair.
+• Écrans n'étant plus masqués par la barre de navigation ; meilleure mise en page sur tablette.
+</fr-FR>
+<it-IT>
+Novità della 2.8.2:
+• Avviso quando l'app vede solo una parte delle tue foto (accesso limitato), con un pulsante per consentire l'accesso completo.
+• Il riepilogo a fine backup indica dove sono stati salvati i file.
+• Link all'informativa sulla privacy nelle Impostazioni, schermata di benvenuto più chiara.
+• Schermate non più nascoste dalla barra di navigazione; layout migliore sui tablet.
+</it-IT>
+<pt-PT>
+Novidades da 2.8.2:
+• Aviso quando a app só vê parte das suas fotos (acesso limitado), com um botão para permitir o acesso total.
+• O resumo no fim da cópia indica onde os ficheiros foram guardados.
+• Ligação para a política de privacidade nas Definições, ecrã de boas-vindas mais claro.
+• Ecrãs já não escondidos pela barra de navegação; melhor disposição em tablets.
+</pt-PT>
+<ru-RU>
+Что нового в 2.8.2:
+• Предупреждение, если приложение видит только часть ваших фото (ограниченный доступ), с кнопкой полного доступа.
+• Итог копирования показывает, куда сохранены файлы.
+• Ссылка на политику конфиденциальности в настройках, более понятный экран приветствия.
+• Экраны больше не закрываются панелью навигации; лучше вид на планшетах.
+</ru-RU>
+<zh-CN>
+2.8.2 新功能：
+• 当应用只能看到部分照片（访问受限）时给出提示，并提供“允许完全访问”按钮。
+• 备份结束的摘要会显示文件保存到了哪里。
+• 设置中新增隐私政策链接，欢迎页更清晰。
+• 页面不再被导航栏遮挡，平板上的布局更好。
+</zh-CN>
+<ja-JP>
+2.8.2 の新機能：
+• アプリが写真の一部しか見られない場合（アクセス制限）に警告を表示し、フルアクセスを許可するボタンを追加。
+• バックアップ終了時の概要に保存先を表示。
+• 設定にプライバシーポリシーのリンクを追加。ウェルカム画面をわかりやすく改善。
+• ナビゲーションバーに画面が隠れなくなり、タブレットでの表示も改善。
+</ja-JP>
+<ko-KR>
+2.8.2 새 기능:
+• 앱이 사진 일부만 볼 수 있을 때(접근 제한) 경고를 표시하고 전체 접근을 허용하는 버튼을 제공합니다.
+• 백업이 끝나면 요약에 파일이 저장된 위치를 표시합니다.
+• 설정에 개인정보 처리방침 링크를 추가하고 환영 화면을 더 알기 쉽게 바꿨습니다.
+• 내비게이션 바에 화면이 가려지지 않으며 태블릿 레이아웃을 개선했습니다.
+</ko-KR>
+<hi-IN>
+2.8.2 में नया:
+• जब ऐप आपके केवल कुछ फ़ोटो देख पाता है (सीमित पहुँच), तो चेतावनी और पूर्ण पहुँच देने का बटन दिखता है।
+• बैकअप के अंत का सारांश बताता है कि फ़ाइलें कहाँ सहेजी गईं।
+• सेटिंग्स में गोपनीयता नीति का लिंक, और अधिक स्पष्ट स्वागत स्क्रीन।
+• स्क्रीन अब नेविगेशन बार के पीछे नहीं छिपतीं; टैबलेट पर बेहतर लेआउट।
+</hi-IN>
+<ar>
+الجديد في 2.8.2:
+• تنبيه عندما يرى التطبيق جزءًا فقط من صورك (وصول محدود) مع زر للسماح بالوصول الكامل.
+• يعرض ملخص نهاية النسخ أين حُفظت الملفات.
+• رابط سياسة الخصوصية في الإعدادات، وشاشة ترحيب أوضح.
+• لم تعد الشاشات تختفي خلف شريط التنقل، وتخطيط أفضل على الأجهزة اللوحية.
+</ar>

@@ -45,7 +45,7 @@ GUIDE = [
         ("note", "Scegli un hub con <b>ingresso di ricarica (PD)</b> USB-C e un power bank con uscita USB-C PD (30 W o più va bene con due SSD). Su Android un hub OTG con ingresso di alimentazione funziona allo stesso modo. Nelle impostazioni del backup attiva <b>Esegui solo con alimentazione</b>: il backup non parte se il telefono non è in carica (non distingue un power bank da un caricatore)."),
     ]),
     ("start", "Primo avvio e autorizzazioni", [
-        ("p", "Una schermata di benvenuto presenta l'app e cinque configurazioni tipiche — dal semplice telefono → SSD fino al NAS raggiunto tramite VPN. Tocca <b>Inizia</b>."),
+        ("p", "Una schermata di benvenuto presenta l’app in una frase — copiare foto e video nell’archivio che scegli, con ogni copia verificata — e cinque punti di forza: scegli tu la destinazione (SSD esterno, scheda SD, NAS, server WebDAV o cartella cloud), ogni copia è confrontata con l’originale (SHA-256), nulla viene mai sovrascritto o eliminato, anche da schede SD, DJI, Insta360, GoPro e altro, senza account né abbonamento. Tocca <b>Inizia</b>."),
         ("fig", "onboarding_simple", "La configurazione più semplice: telefono → SSD."),
         ("ul", ["<b>iPhone / iPad</b>: consenti l'<b>accesso completo</b> alla libreria foto. Senza di esso l'app non può leggere le tue foto.", "<b>Android</b>: consenti l'accesso a foto e video. Consenti anche l'accesso alla <b>posizione delle foto</b> — altrimenti Android toglie i dati GPS dai file che fornisce e il backup non sarebbe l'originale. Consenti le notifiche per essere avvisato alla fine di un backup."]),
         ("note", "L'app legge le tue foto solo per copiarle. Non le modifica, non le condivide e non le invia da nessuna parte."),
@@ -98,7 +98,7 @@ GUIDE = [
             ["Ignorati", "File già presenti — normale e senza rischi."],
             ["Falliti", "File che non è stato possibile copiare (raro)."],
         ]),
-        ("p", "Un errore deriva da una scheda danneggiata, un'unità piena, una connessione caduta o un singolo file troppo grande per lo spazio libero — solo quel file viene segnalato e il resto prosegue. Libera spazio o ricollega, e rilancia il backup: i file mancanti vengono recuperati."),
+        ("p", "Un errore deriva da una scheda danneggiata, un'unità piena, una connessione caduta o un singolo file troppo grande per lo spazio libero — solo quel file viene segnalato e il resto prosegue. Libera spazio o ricollega, e rilancia il backup: i file mancanti vengono recuperati. Il banner indica anche dove sono andati i file (<b>Salvato in:</b> seguito dalle destinazioni) e, quando l’accesso alle foto è limitato, che sono state salvate solo le foto selezionate."),
     ]),
     ("history", "Cronologia e report", [
         ("p", "La scheda <b>Cronologia</b> elenca ogni backup: sorgente, destinazioni, struttura delle cartelle, numero di file e un colore — verde se è andato bene, arancione per <b>Parziale</b>, rosso in caso di errori."),
@@ -181,6 +181,9 @@ GUIDE = [
         ("p", "<b>Quali lingue?</b> Inglese, francese, tedesco, spagnolo (neutro, per Spagna e America Latina), italiano, portoghese (europeo), cinese semplificato, cinese tradizionale, russo, giapponese, coreano, hindi e arabo. L'app segue la lingua del telefono; puoi forzarne una in <b>Impostazioni → Lingua</b>, senza riavviare."),
         ("p", "<b>Posso fare il backup su pCloud?</b> Sì, tramite WebDAV: usa <code>https://ewebdav.pcloud.com/</code> (oppure <code>https://webdav.pcloud.com/</code> per un account negli Stati Uniti), l’e-mail e la password del tuo account pCloud e una cartella come <code>Backups</code>. I duplicati vengono rilevati come per qualsiasi destinazione. I file vengono inviati in un unico blocco, quindi per i video pesanti un disco o un NAS è più affidabile."),
         ("p", "<b>«Il server ha rifiutato le dimensioni di questo file».</b> Il server, o un proxy davanti ad esso (nginx, Cloudflare…), limita la dimensione di un invio. Alza il limite (su Nextcloud: <code>upload_max_filesize</code>, <code>post_max_size</code> e la dimensione delle richieste del proxy), oppure fai il backup dei video pesanti su un disco o un NAS. Nextcloud e ownCloud accettano anche invii a blocchi, che aggirano il limite."),
+        ("p", "<b>Sono state salvate solo poche foto.</b> L’app può copiare solo ciò che il sistema le lascia vedere. Se hai scelto <b>Accesso limitato</b> su iPhone, o <b>Seleziona foto</b> su Android 14 o successivo, sono visibili solo le foto scelte. La scheda <b>Backup</b> mostra allora una scheda <b>Accesso limitato alle foto</b>, e il riepilogo a fine backup indica che sono state salvate solo le foto selezionate. Tocca <b>Consenti accesso completo</b>: su iPhone si aprono le Impostazioni di sistema, dove scegli l’accesso completo a Foto; su Android ricompare la finestra dei permessi, oppure le impostazioni di sistema dell’app se non può più essere mostrata. Poi esegui di nuovo il backup: le foto mancanti vengono recuperate."),
+        ("p", "<b>Il pulsante Crea è grigio.</b> Un backup richiede qualcosa da salvare e almeno una destinazione. Una riga sotto il pulsante indica cosa manca."),
+        ("p", "<b>Dove trovo l’informativa sulla privacy e il registro diagnostico?</b> In <b>Impostazioni → Informazioni</b>, la riga <b>Informativa sulla privacy</b> apre l’informativa (è anche su questo sito). Il <b>Registro diagnostico</b> è solo nelle <b>Impostazioni</b>; su iPhone il pulsante <b>Cancella</b> lo svuota."),
     ]),
 ]
 
@@ -196,7 +199,7 @@ PRIVACY = {
             ("ul", ["<b>Nulla arriva a noi.</b> I tuoi file vengono scritti solo nelle destinazioni che scegli.", "Se configuri un NAS, l'app si connette a <b>quel server</b>, all'indirizzo che hai inserito, e da nessun'altra parte. La password è conservata nel Portachiavi di iOS o nel Keystore di Android.", "iOS o Android può scaricare le tue foto iCloud o Google perché l'app possa leggerle; lo fa il sistema, per il tuo account.", "Gli acquisti sono gestiti da Apple o Google. Non riceviamo alcuna informazione di pagamento.", "Se configuri un server WebDAV (Nextcloud, pCloud…), l’app si collega a <b>quel server</b>, all’indirizzo che hai digitato, e da nessun’altra parte. La password è conservata nel portachiavi di iOS o nell’Android Keystore. Se scegli di considerare attendibile il certificato di un server, sul tuo dispositivo viene conservata solo la sua impronta."]),
         ]),
         ("Registro diagnostico", [
-            ("p", "L'app tiene sul tuo dispositivo un piccolo registro diagnostico, senza contenuti personali. Viene inviato solo se scegli di inviarlo per e-mail all'assistenza dall'app."),
+            ("p", "L'app tiene sul tuo dispositivo un piccolo registro diagnostico, senza contenuti personali. Viene inviato solo se scegli di inviarlo per e-mail all'assistenza dall'app. Si trova nelle Impostazioni (su iPhone un pulsante <b>Cancella</b> lo svuota)."),
         ]),
         ("Contatto con l'assistenza", [
             ("p", "Se scrivi all'assistenza, riceviamo ciò che invii — il tuo indirizzo e il tuo messaggio — e lo usiamo solo per risponderti."),
