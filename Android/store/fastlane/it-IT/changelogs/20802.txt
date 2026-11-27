@@ -1,0 +1,5 @@
+Novità della 2.8.2:
+• Avviso quando l'app vede solo una parte delle tue foto (accesso limitato), con un pulsante per consentire l'accesso completo.
+• Il riepilogo a fine backup indica dove sono stati salvati i file.
+• Link all'informativa sulla privacy nelle Impostazioni, schermata di benvenuto più chiara.
+• Schermate non più nascoste dalla barra di navigazione; layout migliore sui tablet.

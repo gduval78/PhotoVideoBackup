@@ -1,0 +1,5 @@
+Neu in 2.8.2:
+• Warnung, wenn die App nur einen Teil Ihrer Fotos sehen kann (eingeschränkter Zugriff), mit Schaltfläche für vollen Zugriff.
+• Die Zusammenfassung nach dem Backup zeigt, wo die Dateien gespeichert wurden.
+• Link zur Datenschutzerklärung in den Einstellungen, klarerer Willkommensbildschirm.
+• Bildschirme nicht mehr von der Navigationsleiste verdeckt; bessere Darstellung auf Tablets.

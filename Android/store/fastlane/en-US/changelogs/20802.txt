@@ -1,0 +1,5 @@
+New in 2.8.2:
+• A warning when the app can only see some of your photos (limited access), with a button to allow full access.
+• The end-of-backup summary shows where the files were saved.
+• Privacy Policy link in Settings, clearer welcome screen.
+• Screens no longer hidden by the navigation bar; better layout on tablets.

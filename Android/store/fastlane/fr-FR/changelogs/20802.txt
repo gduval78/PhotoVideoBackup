@@ -1,0 +1,5 @@
+Nouveautés de la 2.8.2 :
+• Avertissement quand l'app ne voit qu'une partie de vos photos (accès limité), avec un bouton pour autoriser l'accès complet.
+• Le récapitulatif de fin de sauvegarde indique où les fichiers ont été enregistrés.
+• Lien vers la politique de confidentialité dans les Réglages, écran d'accueil plus clair.
+• Écrans n'étant plus masqués par la barre de navigation ; meilleure mise en page sur tablette.

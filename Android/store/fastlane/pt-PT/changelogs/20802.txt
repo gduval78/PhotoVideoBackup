@@ -1,0 +1,5 @@
+Novidades da 2.8.2:
+• Aviso quando a app só vê parte das suas fotos (acesso limitado), com um botão para permitir o acesso total.
+• O resumo no fim da cópia indica onde os ficheiros foram guardados.
+• Ligação para a política de privacidade nas Definições, ecrã de boas-vindas mais claro.
+• Ecrãs já não escondidos pela barra de navegação; melhor disposição em tablets.
