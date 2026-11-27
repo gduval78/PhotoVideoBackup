@@ -1,6 +1,17 @@
 import Foundation
 import Photos
 
+// MARK: - GalleryAccess
+
+/// Whether the user granted the whole photo library or only a selection ("Limited access").
+/// An app cannot upgrade limited access itself: the user does it in Settings.
+enum GalleryAccess {
+    static func isLimited(_ status: PHAuthorizationStatus) -> Bool { status == .limited }
+
+    /// Current state, without prompting.
+    static var isLimited: Bool { isLimited(PHPhotoLibrary.authorizationStatus(for: .readWrite)) }
+}
+
 // MARK: - PHLibraryScanner
 
 /// Enumerates the local Photos library and returns a sorted array of PHMediaItem.
@@ -19,6 +30,10 @@ actor PHLibraryScanner {
         let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
         guard status == .authorized || status == .limited else {
             throw ScanError.authorizationDenied
+        }
+
+        if GalleryAccess.isLimited(status) {
+            DiagnosticLog.write("[GALLERY_ACCESS] limited")
         }
 
         let fetchOptions = PHFetchOptions()

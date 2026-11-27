@@ -25,7 +25,7 @@ struct OnboardingView: View {
                     Text("PhotoVideoBackup")
                         .font(.largeTitle.bold())
 
-                    Text("Back up your media to an external SSD\nin just a few taps.")
+                    Text("Copy your photos and videos to the storage you choose. Every copy is verified.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -41,13 +41,11 @@ struct OnboardingView: View {
 
                 // Feature bullets
                 VStack(alignment: .leading, spacing: 14) {
-                    featureRow(icon: "sdcard.fill",           color: .orange,  text: "SD cards, DJI, Insta360, GoPro and more")
-                    featureRow(icon: "externaldrive.fill",    color: .mint,    text: "Direct copy to your USB-C SSD")
-                    featureRow(icon: "checkmark.circle.fill", color: .green,   text: "Already-backed-up files are skipped")
-                    featureRow(icon: "camera.filters",        color: .purple,  text: "Preview and grade LOG footage with a LUT")
-                    featureRow(icon: "pencil.and.list.clipboard", color: .blue,    text: "Files are named automatically as they are backed up")
-                    featureRow(icon: "icloud",                   color: .cyan,    text: "Back up to iCloud Drive, SSD, or both at once")
-                    featureRow(icon: "externaldrive.connected.to.line.below", color: .indigo, text: "Back up over Wi-Fi to a NAS — even remotely")
+                    featureRow(icon: "externaldrive.fill",    color: .mint,    text: "Your choice of destination: external SSD, SD card, NAS, WebDAV server or cloud folder")
+                    featureRow(icon: "checkmark.shield.fill", color: .green,   text: "Every copy is checked against the original (SHA-256)")
+                    featureRow(icon: "lock.shield.fill",      color: .blue,    text: "Nothing is ever overwritten or deleted")
+                    featureRow(icon: "sdcard.fill",           color: .orange,  text: "Also from SD cards, DJI, Insta360, GoPro and more")
+                    featureRow(icon: "person.crop.circle.badge.checkmark", color: .purple, text: "No account, no subscription")
                 }
                 .padding(.top, 32)
                 .padding(.horizontal, 36)

@@ -1,4 +1,5 @@
 import XCTest
+import Photos
 @testable import PhotoVideoBackup
 
 // Locks the fix for a mislabelled partial backup: a run that stopped at file 149 because the single
@@ -161,5 +162,20 @@ final class PartialReasonTests: XCTestCase {
         XCTAssertTrue(DashboardViewModel.isIncompleteMirror(reached: 1, expected: 2))
         XCTAssertTrue(DashboardViewModel.isIncompleteMirror(reached: 2, expected: 3))
         XCTAssertFalse(DashboardViewModel.isIncompleteMirror(reached: 0, expected: 1))
+    }
+
+    // SCENARIO: Completion banner "Saved to:" line and limited photo access (2.7.1 feedback)
+    func test_joinedDestinations_joinsShortLabels() {
+        XCTAssertEqual(DashboardViewModel.CompletionBanner.joinedDestinations(["TravelSSD / Backup", "NAS"]),
+                       "TravelSSD / Backup, NAS")
+        XCTAssertEqual(DashboardViewModel.CompletionBanner.joinedDestinations([" ", "NAS"]), "NAS")
+        XCTAssertNil(DashboardViewModel.CompletionBanner.joinedDestinations([]))
+    }
+
+    func test_galleryAccess_onlyLimitedIsLimited() {
+        XCTAssertTrue(GalleryAccess.isLimited(.limited))
+        XCTAssertFalse(GalleryAccess.isLimited(.authorized))
+        XCTAssertFalse(GalleryAccess.isLimited(.denied))
+        XCTAssertFalse(GalleryAccess.isLimited(.notDetermined))
     }
 }

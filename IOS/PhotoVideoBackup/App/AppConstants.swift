@@ -10,6 +10,9 @@ enum AppConstants {
         return v.count >= 2 ? "v/\(v[0]).\(v[1])/" : ""
     }
 
+    /// The privacy policy page (the root page redirects on the browser language).
+    static let privacyPolicyURL = "https://gduval78.github.io/PhotoVideoBackup/privacy-policy.html"
+
     /// Identifier used by the support agent: it routes mail whose subject matches
     /// `[Support:<supportAppName>]` and reads the `SUPPORT-META` block below.
     static let supportAppName   = "PhotoVideoBackup"

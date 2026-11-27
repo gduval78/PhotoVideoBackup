@@ -147,6 +147,9 @@ struct SettingsView: View {
                 Link(destination: URL(string: AppConstants.documentationURL)!) {
                     Label("Documentation", systemImage: "book")
                 }
+                Link(destination: URL(string: AppConstants.privacyPolicyURL)!) {
+                    Label("Privacy Policy", systemImage: "hand.raised")
+                }
                 HStack {
                     Image(systemName: "envelope")
                         .foregroundStyle(.secondary)

@@ -36,6 +36,12 @@ struct CompletionBannerSection: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
+                if let saved = DashboardViewModel.CompletionBanner.joinedDestinations(banner.destinationNames) {
+                    Text("Saved to: \(saved)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
                 Divider()
 
                 HStack(spacing: 20) {
@@ -51,6 +57,12 @@ struct CompletionBannerSection: View {
                     Label("\(banner.verifiedCount) verified by SHA-256", systemImage: "checkmark.shield.fill")
                         .font(.caption)
                         .foregroundStyle(.teal)
+                }
+
+                if banner.limitedAccess {
+                    Label("Only the photos you selected were backed up (limited access).", systemImage: "photo.badge.exclamationmark")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
                 }
 
                 Text(banner.totalBytesCopied.formatted(.byteCount(style: .file).locale(languageManager.currentLocale))

@@ -20,9 +20,26 @@ struct BackupsView: View {
     @State private var reconnecting: Reconnect?
     @State private var showImporter = false
     @State private var connections: [UUID: DashboardViewModel.ProfileConnection] = [:]
+    /// The user granted only some photos: a backup of the photo library sees just those.
+    @State private var limitedAccess = false
 
     var body: some View {
         List {
+            if limitedAccess {
+                Section {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Limited photo access", systemImage: "exclamationmark.triangle.fill")
+                            .font(.headline).foregroundStyle(.orange)
+                        Text("PhotoVideoBackup can see only the photos you selected, so only those will be backed up.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        Button("Allow full access") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                        }
+                        .buttonStyle(.borderedProminent).controlSize(.small)
+                    }
+                    .padding(.vertical, 4)
+                }
+            }
             if !profileStore.profiles.isEmpty {
                 Section {
                     ForEach(Array(profileStore.profiles.enumerated()), id: \.element.id) { index, profile in
@@ -138,6 +155,7 @@ struct BackupsView: View {
         var map: [UUID: DashboardViewModel.ProfileConnection] = [:]
         for p in profileStore.profiles { map[p.id] = viewModel.connection(of: p) }
         connections = map
+        limitedAccess = profileStore.profiles.contains { $0.source == .photos } && GalleryAccess.isLimited
     }
 
     /// Deleting a backup also forgets a camera card / drive that no other backup uses.

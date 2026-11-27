@@ -63,6 +63,16 @@ final class DashboardViewModel {
         let durationSeconds: Double
         let sourceName: String
         let verifiedCount: Int
+        /// Short labels of the destinations of the run, captured when it started.
+        var destinationNames: [String] = []
+        /// A photo-library run that could see only the photos the user selected.
+        var limitedAccess = false
+
+        /// The destination labels joined by ", ", or nil when there is none to show.
+        static func joinedDestinations(_ names: [String]) -> String? {
+            let cleaned = names.map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+            return cleaned.isEmpty ? nil : cleaned.joined(separator: ", ")
+        }
     }
 
     func dismissCompletionBanner() { completionBanner = nil }
@@ -701,6 +711,7 @@ final class DashboardViewModel {
         currentDestinationNames = targets.map(\.displayName)
 
         backupPhase = .scanning(found: 0)
+        let photosLimited = GalleryAccess.isLimited
         DiagnosticLog.write("[SCAN_START] source=Photos\(run.map { " profile=\"\($0.name)\"" } ?? "")")
         let scanner = PHLibraryScanner()
         let items: [PHMediaItem]
@@ -762,7 +773,7 @@ final class DashboardViewModel {
 
         let result = await libraryEngine.engineResult
         DiagnosticLog.write("[BACKUP_END] copied=\(result.copiedCount) skipped=\(result.skippedCount) failed=\(result.failedCount) limited=\(result.wasLimited) \(DiagnosticLog.memoryTag)")
-        finishSession(session, sourceName: deviceName, result: result)
+        finishSession(session, sourceName: deviceName, result: result, limitedAccess: photosLimited)
     }
 
     // MARK: - Start Backup: External Source (SD card, USB drive…)
@@ -957,8 +968,10 @@ final class DashboardViewModel {
         endBackgroundExecution()
     }
 
-    private func finishSession(_ session: BackupSession, sourceName: String, result: EngineResult) {
+    private func finishSession(_ session: BackupSession, sourceName: String, result: EngineResult,
+                               limitedAccess: Bool = false) {
         isCancelling = false
+        let runDestinationNames = currentDestinationNames
         currentBackupUsesNAS = false
         currentDestinationNames = []
         if result.wasCancelled {
@@ -1001,7 +1014,9 @@ final class DashboardViewModel {
             totalBytesCopied: result.totalBytesCopied,
             durationSeconds: (session.completedAt ?? Date()).timeIntervalSince(session.startedAt),
             sourceName: sourceName,
-            verifiedCount: result.verifiedCount
+            verifiedCount: result.verifiedCount,
+            destinationNames: runDestinationNames,
+            limitedAccess: limitedAccess
         )
 
         isRunning       = false

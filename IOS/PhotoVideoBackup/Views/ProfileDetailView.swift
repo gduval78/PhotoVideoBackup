@@ -51,8 +51,21 @@ struct ProfileDetailView: View {
             && (!isNew || !profile.usesExternalSource || sourceID != nil)
     }
 
+    /// Create is disabled for want of a destination or a source: say so (the other reasons are visible in the form).
+    private var needsChoiceHint: Bool {
+        profile.destinations.isEmpty || (profile.usesExternalSource && sourceID == nil)
+    }
+
     var body: some View {
         Form {
+            if isNew && needsChoiceHint {
+                Section {
+                    Label("To create this backup, choose what to back up and at least one destination.",
+                          systemImage: "info.circle")
+                        .font(.footnote).foregroundStyle(.orange)
+                }
+            }
+
             Section("Name") { TextField("Name", text: $profile.name) }
 
             if isNew && profile.usesExternalSource { sourceSection }
