@@ -200,6 +200,10 @@ final class DashboardViewModel {
     // MARK: - Notifications
 
     func requestNotificationPermission() {
+        #if DEBUG
+        // Guide screenshots (simulator): `-PVBNoNotificationPrompt` keeps the system alert off the screen.
+        if ProcessInfo.processInfo.arguments.contains("-PVBNoNotificationPrompt") { return }
+        #endif
         let center = UNUserNotificationCenter.current()
         center.getNotificationSettings { settings in
             guard settings.authorizationStatus == .notDetermined else { return }
