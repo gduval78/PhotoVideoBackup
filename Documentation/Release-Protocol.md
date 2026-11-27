@@ -72,7 +72,7 @@ Pour **chaque** fonction :
 2. 🤖 Bump `MARKETING_VERSION` + `CURRENT_PROJECT_VERSION` (Debug **et** Release), ligne dans le changelog de `CLAUDE.md`, `UI["version_line"]`.
 3. 🤖 `make test-all` vert ; archive Release.
 4. 🤝 Upload App Store Connect (acte irréversible → confirmation explicite).
-5. 🤝 **Attacher gduvalsc@gmail.com à la build** (sans testeur rien ne bouge) ; autres testeurs (ex. Andreas) seulement sur demande. L'upload n'est pas terminé tant que ce n'est pas attaché.
+5. 🤖 **gduvalsc@gmail.com est rattaché automatiquement à la build** par la lane `ios beta` (sans testeur rien ne bouge ; l'app n'a pas de groupe de testeurs) ; autres testeurs (ex. Andreas) seulement sur demande. L'upload n'est pas terminé tant que ce n'est pas attaché.
 6. 🤝 Gérard teste ; Claude lit le journal de diagnostic remonté et corrige (build suivante = build +1).
 
 ### Android — test fermé Google Play

@@ -71,7 +71,7 @@ Sauvegarde fiable, vérifiée par SHA-256, des photos et vidéos d'un iPhone (ph
 ## 6. État au 27/11/2026
 
 - **2.8.2** : iOS build 58 en TestFlight, Android 20802 en test fermé Play (2.8.0 et 2.8.2 : mêmes fonctions de base, 2.8.1 jamais publiée). Aucun envoi aux stores publics.
-- **2.8.0** : en TestFlight et en test fermé Play uniquement. Ne pas pousser `main` avant la sortie, car le guide en ligne décrirait une fonction absente des stores.
+- **2.8.0** : en TestFlight et en test fermé Play uniquement. Depuis le 27/11/2026, une livraison est une transaction : build + guide publié (push de `main`) + support (tags `release-*`), y compris pour TestFlight et les tests fermés.
 - **Non validé en conditions réelles** : WebDAV sur Synology, Hetzner et ownCloud ; Android avec un vrai serveur WebDAV sur téléphone ; sauvegarde SD → NAS réelle depuis un profil ; détection iCloud/Google Drive sur un vrai appareil.
 - **pCloud API** : développée, testée et validée sur un compte EU, mais masquée en 2.8.0. pCloud reste accessible via WebDAV. Raisons : dossier d'application imposé, et pas d'équivalent Android.
 - **Fiche App Store 2.7.1** et notes de version prêtes. Le statut exact de 2.7.0 / 2.7.1 dans App Store Connect est à confirmer.
