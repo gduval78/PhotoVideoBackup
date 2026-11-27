@@ -12,6 +12,7 @@
     <string name="additional_file_types">अतिरिक्त फ़ाइल प्रकार</string>
     <string name="all_files">सभी फ़ाइलें</string>
     <string name="all_photos_videos">सभी फ़ोटो और वीडियो</string>
+    <string name="allow_full_access">पूर्ण पहुँच दें</string>
     <string name="already_deleted">ये फ़ाइलें पहले ही हटाई जा चुकी हैं।</string>
     <string name="already_present">पहले से मौजूद</string>
     <string name="analyzing_source">स्रोत का विश्लेषण हो रहा है…</string>
@@ -61,6 +62,7 @@
     <string name="create">बनाएँ</string>
     <string name="create_first_backup">अपना पहला बैकअप बनाएँ</string>
     <string name="create_first_backup_hint">चुनें कि क्या और कहाँ बैकअप करना है। फिर बस एक टैप काफ़ी है।</string>
+    <string name="create_needs_choice">यह बैकअप बनाने के लिए चुनें कि क्या बैकअप करना है और कम से कम एक गंतव्य।</string>
     <string name="credentials">क्रेडेंशियल</string>
     <string name="date">तारीख</string>
     <string name="dav_connected_chunks">कनेक्ट हो गया। बड़ी फ़ाइलें हिस्सों में भेजी जाती हैं।</string>
@@ -170,6 +172,9 @@
     <string name="import_failed">आयात विफल</string>
     <string name="import_lut_cube">LUT (.cube) आयात करें…</string>
     <string name="language">भाषा</string>
+    <string name="limited_access_banner">केवल आपके चुने हुए फ़ोटो का बैकअप हुआ (सीमित पहुँच)।</string>
+    <string name="limited_photo_access">फ़ोटो तक सीमित पहुँच</string>
+    <string name="limited_photo_access_text">PhotoVideoBackup केवल आपके चुने हुए फ़ोटो देख सकता है, इसलिए केवल वही बैकअप होंगे।</string>
     <string name="lut_grade">LUT ग्रेड</string>
     <string name="lut_invalid">यह फ़ाइल मान्य .cube LUT नहीं है।</string>
     <string name="lut_on">LUT चालू</string>
@@ -230,10 +235,13 @@
     <string name="off">बंद</string>
     <string name="ok">ठीक है</string>
     <string name="on_this_device">इस डिवाइस पर</string>
+    <string name="onboarding_destinations">गंतव्य आपकी पसंद का: बाहरी SSD, SD कार्ड, NAS, WebDAV सर्वर या क्लाउड फ़ोल्डर</string>
     <string name="onboarding_gallery">अपने फ़ोन की फ़ोटो और वीडियो का SSD या SD कार्ड पर बैकअप करें</string>
-    <string name="onboarding_naming">बैकअप के दौरान फ़ाइलों के नाम अपने आप रखे जाते हैं</string>
-    <string name="onboarding_sources">SD कार्ड, DJI, Insta360, GoPro और बहुत कुछ</string>
-    <string name="onboarding_tagline">अपने मीडिया का बाहरी SSD पर बैकअप\nबस कुछ टैप में।</string>
+    <string name="onboarding_no_account">कोई खाता नहीं, कोई सदस्यता नहीं</string>
+    <string name="onboarding_no_overwrite">कुछ भी कभी ओवरराइट या डिलीट नहीं होता</string>
+    <string name="onboarding_sources">SD कार्ड, DJI, Insta360, GoPro और अन्य से भी</string>
+    <string name="onboarding_tagline">अपने फ़ोटो और वीडियो अपनी चुनी हुई स्टोरेज में कॉपी करें। हर कॉपी की जाँच की जाती है।</string>
+    <string name="onboarding_verified">हर कॉपी का मूल फ़ाइल से मिलान किया जाता है (SHA-256)</string>
     <string name="one_deleted_ok">%1$d फ़ाइल सफलतापूर्वक हटाई गई।</string>
     <string name="one_file_in_folder">इस फ़ोल्डर में 1 फ़ाइल</string>
     <string name="one_time_purchase">एकमुश्त खरीद — कोई सदस्यता नहीं</string>
@@ -253,6 +261,7 @@
     <string name="power_bank_or_charger">पावर बैंक या चार्जर</string>
     <string name="preparing_ellipsis">तैयार हो रहा है…</string>
     <string name="preparing_n_fmt">%1$d फ़ाइलें तैयार हो रही हैं…</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="pro">Pro</string>
     <string name="pro_active">PhotoVideoBackup Pro सक्रिय है</string>
     <string name="pro_active_detail">आपके सहयोग के लिए धन्यवाद!</string>
@@ -272,6 +281,7 @@
     <string name="run">चलाएँ</string>
     <string name="running">चल रहा है</string>
     <string name="save">सहेजें</string>
+    <string name="saved_to_fmt">यहाँ सहेजा गया: %1$s</string>
     <string name="select">चुनें</string>
     <string name="select_all">सभी चुनें</string>
     <string name="select_log_hint">ग्रेड करने के लिए केवल अपने LOG वीडियो चुनें।</string>

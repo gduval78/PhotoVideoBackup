@@ -13,10 +13,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoFixHigh
-import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material.icons.filled.SdCard
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.Button
@@ -47,11 +46,11 @@ fun OnboardingScreen(onDone: () -> Unit) {
             Spacer(Modifier.height(8.dp))
             Text(stringResource(R.string.onboarding_tagline), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(28.dp))
-            Bullet(Icons.Default.PhotoLibrary, stringResource(R.string.onboarding_gallery))
+            Bullet(Icons.Default.Storage, stringResource(R.string.onboarding_destinations))
+            Bullet(Icons.Default.VerifiedUser, stringResource(R.string.onboarding_verified))
+            Bullet(Icons.Default.Lock, stringResource(R.string.onboarding_no_overwrite))
             Bullet(Icons.Default.SdCard, stringResource(R.string.onboarding_sources))
-            Bullet(Icons.Default.Cloud, stringResource(R.string.feature_nas))
-            Bullet(Icons.Default.ContentCopy, stringResource(R.string.feature_second_destination))
-            Bullet(Icons.Default.AutoFixHigh, stringResource(R.string.onboarding_naming))
+            Bullet(Icons.Default.AccountCircle, stringResource(R.string.onboarding_no_account))
         }
         Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.get_started)) }
     }

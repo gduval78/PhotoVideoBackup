@@ -12,6 +12,7 @@
     <string name="additional_file_types">Additional file types</string>
     <string name="all_files">All files</string>
     <string name="all_photos_videos">all photos &amp; videos</string>
+    <string name="allow_full_access">Allow full access</string>
     <string name="already_deleted">These files have already been deleted.</string>
     <string name="already_present">Already present</string>
     <string name="analyzing_source">Analyzing source…</string>
@@ -61,6 +62,7 @@
     <string name="create">Create</string>
     <string name="create_first_backup">Create your first backup</string>
     <string name="create_first_backup_hint">Choose what to back up and where. Then one tap is all it takes.</string>
+    <string name="create_needs_choice">To create this backup, choose what to back up and at least one destination.</string>
     <string name="credentials">Credentials</string>
     <string name="date">Date</string>
     <string name="dav_connected_chunks">Connected. Large files are sent in chunks.</string>
@@ -170,6 +172,9 @@
     <string name="import_failed">Import Failed</string>
     <string name="import_lut_cube">Import LUT (.cube)…</string>
     <string name="language">Language</string>
+    <string name="limited_access_banner">Only the photos you selected were backed up (limited access).</string>
+    <string name="limited_photo_access">Limited photo access</string>
+    <string name="limited_photo_access_text">PhotoVideoBackup can see only the photos you selected, so only those will be backed up.</string>
     <string name="lut_grade">LUT Grade</string>
     <string name="lut_invalid">This file is not a valid .cube LUT.</string>
     <string name="lut_on">LUT ON</string>
@@ -230,10 +235,13 @@
     <string name="off">Off</string>
     <string name="ok">OK</string>
     <string name="on_this_device">On this device</string>
+    <string name="onboarding_destinations">Your choice of destination: external SSD, SD card, NAS, WebDAV server or cloud folder</string>
     <string name="onboarding_gallery">Back up your phone\'s photos and videos to an SSD or SD card</string>
-    <string name="onboarding_naming">Files are named automatically as they are backed up</string>
-    <string name="onboarding_sources">SD cards, DJI, Insta360, GoPro and more</string>
-    <string name="onboarding_tagline">Back up your media to an external SSD\nin just a few taps.</string>
+    <string name="onboarding_no_account">No account, no subscription</string>
+    <string name="onboarding_no_overwrite">Nothing is ever overwritten or deleted</string>
+    <string name="onboarding_sources">Also from SD cards, DJI, Insta360, GoPro and more</string>
+    <string name="onboarding_tagline">Copy your photos and videos to the storage you choose. Every copy is verified.</string>
+    <string name="onboarding_verified">Every copy is checked against the original (SHA-256)</string>
     <string name="one_deleted_ok">%1$d file deleted successfully.</string>
     <string name="one_file_in_folder">1 file in this folder</string>
     <string name="one_time_purchase">One-time purchase — no subscription</string>
@@ -253,6 +261,7 @@
     <string name="power_bank_or_charger">Power bank or charger</string>
     <string name="preparing_ellipsis">Preparing…</string>
     <string name="preparing_n_fmt">Preparing %1$d file(s)…</string>
+    <string name="privacy_policy">Privacy Policy</string>
     <string name="pro">Pro</string>
     <string name="pro_active">PhotoVideoBackup Pro is active</string>
     <string name="pro_active_detail">Thank you for your support!</string>
@@ -272,6 +281,7 @@
     <string name="run">Run</string>
     <string name="running">Running</string>
     <string name="save">Save</string>
+    <string name="saved_to_fmt">Saved to: %1$s</string>
     <string name="select">Select</string>
     <string name="select_all">Select All</string>
     <string name="select_log_hint">Select only your LOG videos to grade.</string>

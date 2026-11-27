@@ -12,6 +12,7 @@
     <!-- Gallery source (MediaStore). API 33+ uses the granular media permissions; below, the legacy one. -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <!-- Without it Android strips the GPS EXIF from the bytes it hands out: a backup must be byte-exact. -->
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />

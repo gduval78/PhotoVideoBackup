@@ -12,6 +12,7 @@
     <string name="additional_file_types">추가 파일 형식</string>
     <string name="all_files">모든 파일</string>
     <string name="all_photos_videos">모든 사진 및 비디오</string>
+    <string name="allow_full_access">전체 접근 허용</string>
     <string name="already_deleted">이 파일들은 이미 삭제되었습니다.</string>
     <string name="already_present">이미 있음</string>
     <string name="analyzing_source">소스 분석 중…</string>
@@ -61,6 +62,7 @@
     <string name="create">만들기</string>
     <string name="create_first_backup">첫 백업 만들기</string>
     <string name="create_first_backup_hint">백업할 항목과 위치를 선택하세요. 그다음에는 한 번만 탭하면 됩니다.</string>
+    <string name="create_needs_choice">이 백업을 만들려면 백업할 항목과 저장 위치를 하나 이상 선택하세요.</string>
     <string name="credentials">자격 증명</string>
     <string name="date">날짜</string>
     <string name="dav_connected_chunks">연결되었습니다. 큰 파일은 나누어 전송됩니다.</string>
@@ -170,6 +172,9 @@
     <string name="import_failed">가져오기 실패</string>
     <string name="import_lut_cube">LUT(.cube) 가져오기…</string>
     <string name="language">언어</string>
+    <string name="limited_access_banner">선택한 사진만 백업되었습니다(접근 제한).</string>
+    <string name="limited_photo_access">사진 접근이 제한됨</string>
+    <string name="limited_photo_access_text">PhotoVideoBackup은 선택한 사진만 볼 수 있으므로 해당 사진만 백업됩니다.</string>
     <string name="lut_grade">LUT 색보정</string>
     <string name="lut_invalid">이 파일은 올바른 .cube LUT가 아닙니다.</string>
     <string name="lut_on">LUT 켜짐</string>
@@ -230,10 +235,13 @@
     <string name="off">끔</string>
     <string name="ok">확인</string>
     <string name="on_this_device">이 기기 내</string>
+    <string name="onboarding_destinations">저장 위치는 직접 선택: 외장 SSD, SD 카드, NAS, WebDAV 서버 또는 클라우드 폴더</string>
     <string name="onboarding_gallery">휴대폰의 사진과 비디오를 SSD 또는 SD 카드에 백업</string>
-    <string name="onboarding_naming">백업하면서 파일 이름이 자동으로 지정됩니다</string>
-    <string name="onboarding_sources">SD 카드, DJI, Insta360, GoPro 등</string>
-    <string name="onboarding_tagline">외장 SSD에 미디어를\n몇 번의 탭으로 백업하세요.</string>
+    <string name="onboarding_no_account">계정도 구독도 필요 없음</string>
+    <string name="onboarding_no_overwrite">덮어쓰거나 삭제하는 일은 절대 없습니다</string>
+    <string name="onboarding_sources">SD 카드, DJI, Insta360, GoPro 등에서도 가능</string>
+    <string name="onboarding_tagline">사진과 비디오를 원하는 저장소로 복사하세요. 모든 사본이 검증됩니다.</string>
+    <string name="onboarding_verified">모든 사본을 원본과 대조합니다(SHA-256)</string>
     <string name="one_deleted_ok">파일 %1$d개를 삭제했습니다.</string>
     <string name="one_file_in_folder">이 폴더에 파일 1개</string>
     <string name="one_time_purchase">일회성 구매 — 구독 아님</string>
@@ -253,6 +261,7 @@
     <string name="power_bank_or_charger">보조 배터리 또는 충전기</string>
     <string name="preparing_ellipsis">준비 중…</string>
     <string name="preparing_n_fmt">파일 %1$d개 준비 중…</string>
+    <string name="privacy_policy">개인정보 처리방침</string>
     <string name="pro">Pro</string>
     <string name="pro_active">PhotoVideoBackup Pro가 활성화되어 있습니다</string>
     <string name="pro_active_detail">지원해 주셔서 감사합니다!</string>
@@ -272,6 +281,7 @@
     <string name="run">실행</string>
     <string name="running">실행 중</string>
     <string name="save">저장</string>
+    <string name="saved_to_fmt">저장 위치: %1$s</string>
     <string name="select">선택</string>
     <string name="select_all">모두 선택</string>
     <string name="select_log_hint">색보정할 LOG 비디오만 선택하세요.</string>

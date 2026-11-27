@@ -12,6 +12,7 @@
     <string name="additional_file_types">追加のファイル形式</string>
     <string name="all_files">すべてのファイル</string>
     <string name="all_photos_videos">すべての写真とビデオ</string>
+    <string name="allow_full_access">フルアクセスを許可</string>
     <string name="already_deleted">これらのファイルはすでに削除されています。</string>
     <string name="already_present">既に存在</string>
     <string name="analyzing_source">ソースを分析中…</string>
@@ -61,6 +62,7 @@
     <string name="create">作成</string>
     <string name="create_first_backup">最初のバックアップを作成</string>
     <string name="create_first_backup_hint">バックアップする内容と保存先を選びます。あとはワンタップで実行できます。</string>
+    <string name="create_needs_choice">このバックアップを作成するには、バックアップ対象と保存先を1つ以上選択してください。</string>
     <string name="credentials">認証情報</string>
     <string name="date">日付</string>
     <string name="dav_connected_chunks">接続しました。大きなファイルは分割して送信されます。</string>
@@ -170,6 +172,9 @@
     <string name="import_failed">読み込み失敗</string>
     <string name="import_lut_cube">LUT (.cube) を読み込み…</string>
     <string name="language">言語</string>
+    <string name="limited_access_banner">選択された写真のみがバックアップされました（アクセス制限）。</string>
+    <string name="limited_photo_access">写真へのアクセスが制限されています</string>
+    <string name="limited_photo_access_text">PhotoVideoBackup は選択された写真しか見られないため、それらだけがバックアップされます。</string>
     <string name="lut_grade">LUT グレーディング</string>
     <string name="lut_invalid">このファイルは有効な .cube LUT ではありません。</string>
     <string name="lut_on">LUT オン</string>
@@ -230,10 +235,13 @@
     <string name="off">オフ</string>
     <string name="ok">OK</string>
     <string name="on_this_device">このデバイス上</string>
+    <string name="onboarding_destinations">保存先は自由に選択：外付けSSD、SDカード、NAS、WebDAVサーバー、クラウドフォルダ</string>
     <string name="onboarding_gallery">スマートフォンの写真とビデオを SSD または SD カードにバックアップ</string>
-    <string name="onboarding_naming">バックアップ時にファイル名が自動で付けられます</string>
-    <string name="onboarding_sources">SD カード、DJI、Insta360、GoPro など</string>
-    <string name="onboarding_tagline">外付け SSD へのメディアのバックアップを\nわずか数タップで。</string>
+    <string name="onboarding_no_account">アカウント不要、サブスクリプション不要</string>
+    <string name="onboarding_no_overwrite">上書きも削除も一切行いません</string>
+    <string name="onboarding_sources">SDカード、DJI、Insta360、GoProなどからも</string>
+    <string name="onboarding_tagline">写真とビデオを、選んだ保存先にコピーします。すべてのコピーが検証されます。</string>
+    <string name="onboarding_verified">すべてのコピーを元のファイルと照合します（SHA-256）</string>
     <string name="one_deleted_ok">%1$d 個のファイルを削除しました。</string>
     <string name="one_file_in_folder">このフォルダに 1 個のファイル</string>
     <string name="one_time_purchase">買い切り — サブスクリプションなし</string>
@@ -253,6 +261,7 @@
     <string name="power_bank_or_charger">モバイルバッテリーまたは充電器</string>
     <string name="preparing_ellipsis">準備中…</string>
     <string name="preparing_n_fmt">%1$d 個のファイルを準備中…</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
     <string name="pro">Pro</string>
     <string name="pro_active">PhotoVideoBackup Pro は有効です</string>
     <string name="pro_active_detail">ご支援ありがとうございます！</string>
@@ -272,6 +281,7 @@
     <string name="run">実行</string>
     <string name="running">実行中</string>
     <string name="save">保存</string>
+    <string name="saved_to_fmt">保存先：%1$s</string>
     <string name="select">選択</string>
     <string name="select_all">すべて選択</string>
     <string name="select_log_hint">グレーディングする LOG ビデオだけを選んでください。</string>

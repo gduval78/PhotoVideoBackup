@@ -12,6 +12,7 @@
     <string name="additional_file_types">Tipos de ficheiro adicionais</string>
     <string name="all_files">Todos os ficheiros</string>
     <string name="all_photos_videos">todas as fotos e vídeos</string>
+    <string name="allow_full_access">Permitir acesso total</string>
     <string name="already_deleted">Estes ficheiros já foram eliminados.</string>
     <string name="already_present">Já presente</string>
     <string name="analyzing_source">A analisar a origem…</string>
@@ -61,6 +62,7 @@
     <string name="create">Criar</string>
     <string name="create_first_backup">Crie a sua primeira cópia</string>
     <string name="create_first_backup_hint">Escolha o que copiar e para onde. Depois, basta um toque.</string>
+    <string name="create_needs_choice">Para criar esta cópia de segurança, escolha o que guardar e pelo menos um destino.</string>
     <string name="credentials">Credenciais</string>
     <string name="date">Data</string>
     <string name="dav_connected_chunks">Ligado. Os ficheiros grandes são enviados por partes.</string>
@@ -170,6 +172,9 @@
     <string name="import_failed">Importação falhada</string>
     <string name="import_lut_cube">Importar LUT (.cube)…</string>
     <string name="language">Idioma</string>
+    <string name="limited_access_banner">Só foram guardadas as fotos que selecionou (acesso limitado).</string>
+    <string name="limited_photo_access">Acesso limitado às fotos</string>
+    <string name="limited_photo_access_text">O PhotoVideoBackup só consegue ver as fotos que selecionou, por isso só essas serão guardadas.</string>
     <string name="lut_grade">LUT Grade</string>
     <string name="lut_invalid">Este ficheiro não é uma LUT .cube válida.</string>
     <string name="lut_on">LUT ON</string>
@@ -230,10 +235,13 @@
     <string name="off">Desligado</string>
     <string name="ok">OK</string>
     <string name="on_this_device">Neste dispositivo</string>
+    <string name="onboarding_destinations">Escolhe o destino: SSD externo, cartão SD, NAS, servidor WebDAV ou pasta na nuvem</string>
     <string name="onboarding_gallery">Copie as fotos e vídeos do telemóvel para um SSD ou cartão SD</string>
-    <string name="onboarding_naming">Os ficheiros são nomeados automaticamente durante a cópia</string>
-    <string name="onboarding_sources">Cartões SD, DJI, Insta360, GoPro e mais</string>
-    <string name="onboarding_tagline">Faça backup dos seus ficheiros para um SSD externo\ncom apenas alguns toques.</string>
+    <string name="onboarding_no_account">Sem conta, sem subscrição</string>
+    <string name="onboarding_no_overwrite">Nada é alguma vez substituído ou apagado</string>
+    <string name="onboarding_sources">Também a partir de cartões SD, DJI, Insta360, GoPro e mais</string>
+    <string name="onboarding_tagline">Copie as suas fotos e vídeos para o armazenamento que escolher. Cada cópia é verificada.</string>
+    <string name="onboarding_verified">Cada cópia é verificada com o original (SHA-256)</string>
     <string name="one_deleted_ok">%1$d ficheiro eliminado com sucesso.</string>
     <string name="one_file_in_folder">1 ficheiro nesta pasta</string>
     <string name="one_time_purchase">Compra única — sem subscrição</string>
@@ -253,6 +261,7 @@
     <string name="power_bank_or_charger">Power bank ou carregador</string>
     <string name="preparing_ellipsis">Preparando…</string>
     <string name="preparing_n_fmt">A preparar %1$d ficheiro(s)…</string>
+    <string name="privacy_policy">Política de privacidade</string>
     <string name="pro">Pro</string>
     <string name="pro_active">O PhotoVideoBackup Pro está ativo</string>
     <string name="pro_active_detail">Obrigado pelo seu apoio!</string>
@@ -272,6 +281,7 @@
     <string name="run">Iniciar</string>
     <string name="running">Em execução</string>
     <string name="save">Salvar</string>
+    <string name="saved_to_fmt">Guardado em: %1$s</string>
     <string name="select">Selecionar</string>
     <string name="select_all">Selecionar tudo</string>
     <string name="select_log_hint">Selecione apenas os seus vídeos em LOG para gradar.</string>

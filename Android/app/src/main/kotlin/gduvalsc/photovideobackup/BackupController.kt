@@ -45,6 +45,10 @@ class Banner(
     val bytesCopied: Long,
     val durationMs: Long,
     val sourceName: String,
+    /** Short destination labels of the run, captured when it started. */
+    val destinationNames: List<String> = emptyList(),
+    /** A gallery run that could see only the photos the user selected. */
+    val limitedAccess: Boolean = false,
 )
 
 data class BackupUiState(
@@ -182,6 +186,8 @@ object BackupController {
             targets = buildTargets(ctx, profile) ?: return@withContext abort(Msg(R.string.err_destination_not_connected))
             if (targets.isEmpty()) return@withContext abort(Msg(R.string.err_no_destination))
             val sourceLabel = source?.name ?: deviceName
+            val destinationNames = targets.map { it.displayName }
+            val photosLimited = source == null && Gallery.isLimited(ctx)
             _state.update {
                 BackupUiState(true, BackupPhase.SCANNING, 0, null, it.startedAtMs, false, targets.any { t -> t.isRemote }, sourceLabel, null, null)
             }
@@ -238,7 +244,7 @@ object BackupController {
                 engine = null
             }
             Diag.write("[BACKUP_END] copied=${result.copiedCount} skipped=${result.skippedCount} failed=${result.failedCount} limited=${result.wasLimited} ${DiagnosticLog.envSnapshot()}")
-            finish(ctx, session, sourceLabel, result)
+            finish(ctx, session, sourceLabel, result, destinationNames, photosLimited)
         } catch (e: kotlinx.coroutines.CancellationException) {
             Diag.write("[BACKUP_ABORT] coroutine cancelled")
             _state.value = BackupUiState()
@@ -251,13 +257,13 @@ object BackupController {
         }
     }
 
-    private fun finish(ctx: Context, session: BackupSession, sourceLabel: String, r: EngineResult) {
+    private fun finish(ctx: Context, session: BackupSession, sourceLabel: String, r: EngineResult, destinationNames: List<String>, limitedAccess: Boolean) {
         val status = CopyEngine.sessionStatus(r)
         val reason = if (status == SessionStatus.PARTIAL) PartialReason.classify(r.wasCancelled, r.disconnectedCount, r.wasLimited) else PartialReason.NONE
         val now = System.currentTimeMillis()
         index.completeSession(session.id, status, reason, now)
         Prefs.lastBackupAtMs = now
-        val banner = Banner(status, reason, r.copiedCount, r.skippedCount, r.failedCount, r.verifiedCount, r.totalBytesCopied, now - session.startedAtMs, sourceLabel)
+        val banner = Banner(status, reason, r.copiedCount, r.skippedCount, r.failedCount, r.verifiedCount, r.totalBytesCopied, now - session.startedAtMs, sourceLabel, destinationNames, limitedAccess)
         _state.value = BackupUiState(banner = banner)
         Notifier.completed(ctx, banner)
     }

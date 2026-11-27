@@ -12,6 +12,7 @@
     <string name="additional_file_types">أنواع ملفات إضافية</string>
     <string name="all_files">كل الملفات</string>
     <string name="all_photos_videos">جميع الصور ومقاطع الفيديو</string>
+    <string name="allow_full_access">السماح بالوصول الكامل</string>
     <string name="already_deleted">تم حذف هذه الملفات بالفعل.</string>
     <string name="already_present">موجود مسبقًا</string>
     <string name="analyzing_source">جارٍ تحليل المصدر…</string>
@@ -61,6 +62,7 @@
     <string name="create">إنشاء</string>
     <string name="create_first_backup">أنشئ أول نسخة احتياطية</string>
     <string name="create_first_backup_hint">اختر ما تريد نسخه وأين. بعدها تكفي نقرة واحدة.</string>
+    <string name="create_needs_choice">لإنشاء هذه النسخة الاحتياطية، اختر ما تريد نسخه ووجهة واحدة على الأقل.</string>
     <string name="credentials">بيانات الاعتماد</string>
     <string name="date">التاريخ</string>
     <string name="dav_connected_chunks">تم الاتصال. تُرسل الملفات الكبيرة على أجزاء.</string>
@@ -170,6 +172,9 @@
     <string name="import_failed">فشل الاستيراد</string>
     <string name="import_lut_cube">استيراد LUT (.cube)…</string>
     <string name="language">اللغة</string>
+    <string name="limited_access_banner">تم نسخ الصور التي حددتها فقط (وصول محدود).</string>
+    <string name="limited_photo_access">وصول محدود إلى الصور</string>
+    <string name="limited_photo_access_text">يمكن لـ PhotoVideoBackup رؤية الصور التي حددتها فقط، لذا سيتم نسخ هذه الصور فقط.</string>
     <string name="lut_grade">تصحيح الألوان بـ LUT</string>
     <string name="lut_invalid">هذا الملف ليس ملف LUT بصيغة .cube صالحًا.</string>
     <string name="lut_on">LUT مفعّل</string>
@@ -230,10 +235,13 @@
     <string name="off">إيقاف</string>
     <string name="ok">حسنًا</string>
     <string name="on_this_device">على هذا الجهاز</string>
+    <string name="onboarding_destinations">وجهتك من اختيارك: قرص SSD خارجي أو بطاقة SD أو NAS أو خادم WebDAV أو مجلد سحابي</string>
     <string name="onboarding_gallery">انسخ صور هاتفك ومقاطع الفيديو إلى قرص SSD أو بطاقة SD</string>
-    <string name="onboarding_naming">تُسمّى الملفات تلقائيًا أثناء نسخها احتياطيًا</string>
-    <string name="onboarding_sources">بطاقات SD وDJI وInsta360 وGoPro وغيرها</string>
-    <string name="onboarding_tagline">انسخ وسائطك احتياطيًا إلى قرص SSD خارجي\nببضع نقرات فقط.</string>
+    <string name="onboarding_no_account">بلا حساب وبلا اشتراك</string>
+    <string name="onboarding_no_overwrite">لا يتم الكتابة فوق أي شيء أو حذفه أبدًا</string>
+    <string name="onboarding_sources">ومن بطاقات SD وDJI وInsta360 وGoPro وغيرها</string>
+    <string name="onboarding_tagline">انسخ صورك ومقاطع الفيديو إلى التخزين الذي تختاره. يتم التحقق من كل نسخة.</string>
+    <string name="onboarding_verified">تتم مقارنة كل نسخة بالأصل (SHA-256)</string>
     <string name="one_deleted_ok">تم حذف %1$d ملف بنجاح.</string>
     <string name="one_file_in_folder">ملف واحد في هذا المجلد</string>
     <string name="one_time_purchase">شراء لمرة واحدة — بدون اشتراك</string>
@@ -253,6 +261,7 @@
     <string name="power_bank_or_charger">بطارية محمولة أو شاحن</string>
     <string name="preparing_ellipsis">جارٍ التجهيز…</string>
     <string name="preparing_n_fmt">جارٍ تجهيز %1$d ملف…</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="pro">Pro</string>
     <string name="pro_active">PhotoVideoBackup Pro مفعّل</string>
     <string name="pro_active_detail">شكرًا على دعمك!</string>
@@ -272,6 +281,7 @@
     <string name="run">تشغيل</string>
     <string name="running">قيد التشغيل</string>
     <string name="save">حفظ</string>
+    <string name="saved_to_fmt">تم الحفظ في: %1$s</string>
     <string name="select">تحديد</string>
     <string name="select_all">تحديد الكل</string>
     <string name="select_log_hint">اختر فيديوهات LOG فقط لتصحيح ألوانها.</string>

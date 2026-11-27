@@ -12,6 +12,7 @@
     <string name="additional_file_types">Types de fichiers supplémentaires</string>
     <string name="all_files">Tous les fichiers</string>
     <string name="all_photos_videos">toutes les photos et vidéos</string>
+    <string name="allow_full_access">Autoriser l’accès complet</string>
     <string name="already_deleted">Ces fichiers ont déjà été supprimés.</string>
     <string name="already_present">Déjà présent</string>
     <string name="analyzing_source">Analyse de la source…</string>
@@ -61,6 +62,7 @@
     <string name="create">Créer</string>
     <string name="create_first_backup">Créez votre première sauvegarde</string>
     <string name="create_first_backup_hint">Choisissez quoi sauvegarder et où. Ensuite, un seul geste suffit.</string>
+    <string name="create_needs_choice">Pour créer cette sauvegarde, choisissez ce qu’il faut sauvegarder et au moins une destination.</string>
     <string name="credentials">Identifiants</string>
     <string name="date">Date</string>
     <string name="dav_connected_chunks">Connecté. Les gros fichiers sont envoyés par morceaux.</string>
@@ -170,6 +172,9 @@
     <string name="import_failed">Importation échouée</string>
     <string name="import_lut_cube">Importer un LUT (.cube)…</string>
     <string name="language">Langue</string>
+    <string name="limited_access_banner">Seules les photos que vous avez sélectionnées ont été sauvegardées (accès limité).</string>
+    <string name="limited_photo_access">Accès limité aux photos</string>
+    <string name="limited_photo_access_text">PhotoVideoBackup ne voit que les photos que vous avez sélectionnées : seules celles-ci seront sauvegardées.</string>
     <string name="lut_grade">LUT Grade</string>
     <string name="lut_invalid">Ce fichier n\'est pas une LUT .cube valide.</string>
     <string name="lut_on">LUT ON</string>
@@ -230,10 +235,13 @@
     <string name="off">Désactivé</string>
     <string name="ok">OK</string>
     <string name="on_this_device">Sur cet appareil</string>
+    <string name="onboarding_destinations">Vous choisissez la destination : SSD externe, carte SD, NAS, serveur WebDAV ou dossier cloud</string>
     <string name="onboarding_gallery">Sauvegardez les photos et vidéos du téléphone sur un SSD ou une carte SD</string>
-    <string name="onboarding_naming">Les fichiers sont nommés automatiquement pendant la sauvegarde</string>
-    <string name="onboarding_sources">Cartes SD, DJI, Insta360, GoPro et plus</string>
-    <string name="onboarding_tagline">Sauvegardez vos médias sur un SSD externe\nen quelques gestes.</string>
+    <string name="onboarding_no_account">Pas de compte, pas d’abonnement</string>
+    <string name="onboarding_no_overwrite">Rien n’est jamais écrasé ni supprimé</string>
+    <string name="onboarding_sources">Aussi depuis les cartes SD, DJI, Insta360, GoPro et plus encore</string>
+    <string name="onboarding_tagline">Copiez vos photos et vidéos vers le stockage de votre choix. Chaque copie est vérifiée.</string>
+    <string name="onboarding_verified">Chaque copie est comparée à l’original (SHA-256)</string>
     <string name="one_deleted_ok">%1$d fichier supprimé avec succès.</string>
     <string name="one_file_in_folder">1 fichier dans ce dossier</string>
     <string name="one_time_purchase">Achat unique — sans abonnement</string>
@@ -253,6 +261,7 @@
     <string name="power_bank_or_charger">Batterie externe ou chargeur</string>
     <string name="preparing_ellipsis">Préparation…</string>
     <string name="preparing_n_fmt">Préparation de %1$d fichier(s)…</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
     <string name="pro">Pro</string>
     <string name="pro_active">PhotoVideoBackup Pro est activé</string>
     <string name="pro_active_detail">Merci pour votre soutien !</string>
@@ -272,6 +281,7 @@
     <string name="run">Lancer</string>
     <string name="running">En cours</string>
     <string name="save">Enregistrer</string>
+    <string name="saved_to_fmt">Enregistré dans : %1$s</string>
     <string name="select">Sélectionner</string>
     <string name="select_all">Tout sélectionner</string>
     <string name="select_log_hint">Ne sélectionnez que vos vidéos en LOG à étalonner.</string>

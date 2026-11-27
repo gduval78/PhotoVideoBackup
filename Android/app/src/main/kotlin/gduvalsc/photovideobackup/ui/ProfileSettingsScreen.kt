@@ -136,6 +136,10 @@ fun ProfileEditor(profile: BackupProfile, isNew: Boolean, onClose: () -> Unit, o
             }) { Text(stringResource(if (isNew) R.string.create else R.string.save)) }
         }
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Create is disabled for want of a destination (the source is already chosen): say so.
+            if (isNew && total == 0) {
+                Text(stringResource(R.string.create_needs_choice), style = MaterialTheme.typography.bodySmall, color = Tone.warn)
+            }
             SectionHeader(stringResource(R.string.name))
             OutlinedTextField(name, { name = it }, singleLine = true, modifier = Modifier.fillMaxWidth())
 

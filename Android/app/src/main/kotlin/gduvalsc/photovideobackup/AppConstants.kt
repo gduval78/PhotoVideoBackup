@@ -13,6 +13,8 @@ object AppConstants {
     val DOCUMENTATION_URL: String get() =
         "https://gduval78.github.io/PhotoVideoBackup/" +
             BuildConfig.VERSION_NAME.split(".").let { if (it.size >= 2) "v/${it[0]}.${it[1]}/" else "" }
+    /** The privacy policy page (the root page redirects on the browser language). */
+    const val PRIVACY_POLICY_URL = "https://gduval78.github.io/PhotoVideoBackup/privacy-policy.html"
     const val APP_TAG = "PhotoVideoBackup"
 
     /**

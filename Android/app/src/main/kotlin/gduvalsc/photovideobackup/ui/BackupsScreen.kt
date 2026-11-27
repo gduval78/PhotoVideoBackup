@@ -2,6 +2,8 @@ package gduvalsc.photovideobackup.ui
 
 import android.Manifest
 import android.net.Uri
+import android.provider.Settings
+import android.content.Intent
 import android.os.Build
 import android.os.Environment
 import android.os.StatFs
@@ -67,6 +69,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import gduvalsc.photovideobackup.AppState
 import gduvalsc.photovideobackup.BackupController
@@ -84,6 +88,7 @@ import gduvalsc.photovideobackup.Saf
 import gduvalsc.photovideobackup.SourceRequest
 import gduvalsc.pvb.core.BackupProfile
 import gduvalsc.pvb.core.CloudDestinations
+import gduvalsc.pvb.core.GalleryAccess
 import gduvalsc.pvb.core.CloudProvider
 import gduvalsc.pvb.core.CopyPhase
 import gduvalsc.pvb.core.PartialReason
@@ -114,6 +119,25 @@ fun BackupsScreen(onPaywall: () -> Unit, onNewBackup: () -> Unit, onProfileSetti
         val id = pendingGalleryProfile; pendingGalleryProfile = null
         if (id != null && Gallery.canRead(context)) BackupController.start(context, SourceRequest(id))
         else BackupController.showError(Msg(R.string.err_gallery_permission))
+    }
+
+    // "Select photos" (Android 14+): a gallery backup would see only the picked photos. Re-checked on return from the system dialog / settings.
+    var limitedAccess by remember { mutableStateOf(false) }
+    val hasGalleryBackup = profiles.any { it.source.isGallery }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { limitedAccess = Gallery.isLimited(context) }
+    LaunchedEffect(hasGalleryBackup, profiles.size) { limitedAccess = Gallery.isLimited(context) }
+    var askedAtMs by remember { mutableStateOf(0L) }
+    val fullAccessRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        limitedAccess = Gallery.isLimited(context)
+        // The system answers at once when it can no longer show its dialog: the app's settings page is the way.
+        if (limitedAccess && System.currentTimeMillis() - askedAtMs < 400) {
+            context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
+        }
+    }
+    val limitedCard: @Composable () -> Unit = {
+        if (limitedAccess && hasGalleryBackup) LimitedAccessCard {
+            askedAtMs = System.currentTimeMillis(); fullAccessRequest.launch(Gallery.permissions())
+        }
     }
 
     // "Reconnect": a replaced drive or a card that was ejected and reinserted gets a fresh grant.
@@ -186,6 +210,7 @@ fun BackupsScreen(onPaywall: () -> Unit, onNewBackup: () -> Unit, onProfileSetti
             if (!running) ui.banner?.let { b -> BannerCard(b) }
         } else {
             LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 16.dp)) {
+                item { limitedCard() }
                 items(profiles, key = { it.id }) { p ->
                     val conn = AppState.connection(p)
                     ProfileCard(
@@ -337,6 +362,21 @@ private fun ProfileCard(
 }
 
 @Composable
+private fun LimitedAccessCard(onAllowFull: () -> Unit) {
+    Card(Modifier.padding(horizontal = 16.dp, vertical = 12.dp).fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.Warning, null, tint = Tone.warn)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.limited_photo_access), style = MaterialTheme.typography.titleMedium, color = Tone.warn)
+            }
+            Text(stringResource(R.string.limited_photo_access_text), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Button(onClick = onAllowFull) { Text(stringResource(R.string.allow_full_access)) }
+        }
+    }
+}
+
+@Composable
 private fun BannerCard(b: Banner) {
     val context = LocalContext.current
     val (color, icon, title) = when (b.status) {
@@ -363,6 +403,9 @@ private fun BannerCard(b: Banner) {
                 )
             }
             Text(b.sourceName, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            GalleryAccess.joinedDestinations(b.destinationNames)?.let {
+                Text(stringResource(R.string.saved_to_fmt, it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             HorizontalDivider()
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(stringResource(R.string.copied_count_fmt, b.copied), color = Tone.ok, style = MaterialTheme.typography.bodyMedium)
@@ -370,6 +413,7 @@ private fun BannerCard(b: Banner) {
                 Text(stringResource(R.string.failed_count_fmt, b.failed), color = if (b.failed > 0) Tone.bad else MaterialTheme.colorScheme.outline, style = MaterialTheme.typography.bodyMedium)
             }
             if (b.verified > 0) Text(stringResource(R.string.verified_sha_fmt, b.verified), style = MaterialTheme.typography.bodySmall, color = Tone.info)
+            if (b.limitedAccess) Text(stringResource(R.string.limited_access_banner), style = MaterialTheme.typography.bodySmall, color = Tone.warn)
             Text("${bytes(context, b.bytesCopied)} — ${duration(b.durationMs)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }

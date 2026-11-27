@@ -111,6 +111,9 @@ fun SettingsScreen(
         Row2(stringResource(R.string.documentation), AppConstants.DOCUMENTATION_URL, onClick = {
             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(AppConstants.DOCUMENTATION_URL)))
         })
+        Row2(stringResource(R.string.privacy_policy), AppConstants.PRIVACY_POLICY_URL, onClick = {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(AppConstants.PRIVACY_POLICY_URL)))
+        })
 
         SectionHeader(stringResource(R.string.support))
         Row2(stringResource(R.string.contact_support), AppConstants.SUPPORT_EMAIL, onClick = { AppConstants.composeSupportMail(context) })

@@ -12,6 +12,7 @@
     <string name="additional_file_types">Tipos de archivo adicionales</string>
     <string name="all_files">Todos los archivos</string>
     <string name="all_photos_videos">todas las fotos y videos</string>
+    <string name="allow_full_access">Permitir acceso completo</string>
     <string name="already_deleted">Estos archivos ya fueron eliminados.</string>
     <string name="already_present">Ya presente</string>
     <string name="analyzing_source">Analizando el origen…</string>
@@ -61,6 +62,7 @@
     <string name="create">Crear</string>
     <string name="create_first_backup">Cree su primera copia</string>
     <string name="create_first_backup_hint">Elija qué copiar y dónde. Después, basta con un toque.</string>
+    <string name="create_needs_choice">Para crear esta copia de seguridad, elige qué copiar y al menos un destino.</string>
     <string name="credentials">Credenciales</string>
     <string name="date">Fecha</string>
     <string name="dav_connected_chunks">Conectado. Los archivos grandes se envían por partes.</string>
@@ -170,6 +172,9 @@
     <string name="import_failed">Error de importación</string>
     <string name="import_lut_cube">Importar LUT (.cube)…</string>
     <string name="language">Idioma</string>
+    <string name="limited_access_banner">Solo se copiaron las fotos que seleccionaste (acceso limitado).</string>
+    <string name="limited_photo_access">Acceso limitado a las fotos</string>
+    <string name="limited_photo_access_text">PhotoVideoBackup solo puede ver las fotos que has seleccionado, así que solo se copiarán esas.</string>
     <string name="lut_grade">LUT Grade</string>
     <string name="lut_invalid">Este archivo no es una LUT .cube válida.</string>
     <string name="lut_on">LUT ON</string>
@@ -230,10 +235,13 @@
     <string name="off">No</string>
     <string name="ok">OK</string>
     <string name="on_this_device">En este dispositivo</string>
+    <string name="onboarding_destinations">Tú eliges el destino: SSD externo, tarjeta SD, NAS, servidor WebDAV o carpeta en la nube</string>
     <string name="onboarding_gallery">Copia las fotos y vídeos del teléfono en un SSD o una tarjeta SD</string>
-    <string name="onboarding_naming">Los archivos se nombran automáticamente al copiarse</string>
-    <string name="onboarding_sources">Tarjetas SD, DJI, Insta360, GoPro y más</string>
-    <string name="onboarding_tagline">Haga copia de sus medios en un SSD externo\nen pocos toques.</string>
+    <string name="onboarding_no_account">Sin cuenta, sin suscripción</string>
+    <string name="onboarding_no_overwrite">Nunca se sobrescribe ni se borra nada</string>
+    <string name="onboarding_sources">También desde tarjetas SD, DJI, Insta360, GoPro y más</string>
+    <string name="onboarding_tagline">Copia tus fotos y vídeos en el almacenamiento que elijas. Cada copia se verifica.</string>
+    <string name="onboarding_verified">Cada copia se comprueba con el original (SHA-256)</string>
     <string name="one_deleted_ok">%1$d archivo eliminado correctamente.</string>
     <string name="one_file_in_folder">1 archivo en esta carpeta</string>
     <string name="one_time_purchase">Compra única — sin suscripción</string>
@@ -253,6 +261,7 @@
     <string name="power_bank_or_charger">Batería externa o cargador</string>
     <string name="preparing_ellipsis">Preparando…</string>
     <string name="preparing_n_fmt">Preparando %1$d archivo(s)…</string>
+    <string name="privacy_policy">Política de privacidad</string>
     <string name="pro">Pro</string>
     <string name="pro_active">PhotoVideoBackup Pro está activo</string>
     <string name="pro_active_detail">¡Gracias por tu apoyo!</string>
@@ -272,6 +281,7 @@
     <string name="run">Iniciar</string>
     <string name="running">En ejecución</string>
     <string name="save">Guardar</string>
+    <string name="saved_to_fmt">Guardado en: %1$s</string>
     <string name="select">Seleccionar</string>
     <string name="select_all">Seleccionar todo</string>
     <string name="select_log_hint">Selecciona solo tus vídeos en LOG para clasificar.</string>

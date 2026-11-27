@@ -12,6 +12,7 @@
     <string name="additional_file_types">Tipi di file aggiuntivi</string>
     <string name="all_files">Tutti i file</string>
     <string name="all_photos_videos">tutte le foto e i video</string>
+    <string name="allow_full_access">Consenti accesso completo</string>
     <string name="already_deleted">Questi file sono già stati eliminati.</string>
     <string name="already_present">Già presente</string>
     <string name="analyzing_source">Analisi della sorgente…</string>
@@ -61,6 +62,7 @@
     <string name="create">Crea</string>
     <string name="create_first_backup">Crea il tuo primo backup</string>
     <string name="create_first_backup_hint">Scegli cosa salvare e dove. Poi basta un tocco.</string>
+    <string name="create_needs_choice">Per creare questo backup, scegli cosa salvare e almeno una destinazione.</string>
     <string name="credentials">Credenziali</string>
     <string name="date">Data</string>
     <string name="dav_connected_chunks">Connesso. I file di grandi dimensioni vengono inviati a blocchi.</string>
@@ -170,6 +172,9 @@
     <string name="import_failed">Importazione fallita</string>
     <string name="import_lut_cube">Importa LUT (.cube)…</string>
     <string name="language">Lingua</string>
+    <string name="limited_access_banner">Sono state salvate solo le foto che hai selezionato (accesso limitato).</string>
+    <string name="limited_photo_access">Accesso limitato alle foto</string>
+    <string name="limited_photo_access_text">PhotoVideoBackup può vedere solo le foto che hai selezionato, quindi solo quelle verranno salvate.</string>
     <string name="lut_grade">LUT Grade</string>
     <string name="lut_invalid">Questo file non è una LUT .cube valida.</string>
     <string name="lut_on">LUT ON</string>
@@ -230,10 +235,13 @@
     <string name="off">No</string>
     <string name="ok">OK</string>
     <string name="on_this_device">Su questo dispositivo</string>
+    <string name="onboarding_destinations">Scegli tu la destinazione: SSD esterno, scheda SD, NAS, server WebDAV o cartella cloud</string>
     <string name="onboarding_gallery">Esegui il backup di foto e video del telefono su SSD o scheda SD</string>
-    <string name="onboarding_naming">I file vengono nominati automaticamente durante il backup</string>
-    <string name="onboarding_sources">Schede SD, DJI, Insta360, GoPro e altro</string>
-    <string name="onboarding_tagline">Salva i tuoi media su un SSD esterno\nin pochi tocchi.</string>
+    <string name="onboarding_no_account">Nessun account, nessun abbonamento</string>
+    <string name="onboarding_no_overwrite">Nulla viene mai sovrascritto o eliminato</string>
+    <string name="onboarding_sources">Anche da schede SD, DJI, Insta360, GoPro e altro</string>
+    <string name="onboarding_tagline">Copia le tue foto e i tuoi video nell’archivio che scegli. Ogni copia viene verificata.</string>
+    <string name="onboarding_verified">Ogni copia viene confrontata con l’originale (SHA-256)</string>
     <string name="one_deleted_ok">%1$d file eliminato con successo.</string>
     <string name="one_file_in_folder">1 file in questa cartella</string>
     <string name="one_time_purchase">Acquisto unico — nessun abbonamento</string>
@@ -253,6 +261,7 @@
     <string name="power_bank_or_charger">Power bank o caricatore</string>
     <string name="preparing_ellipsis">Preparazione…</string>
     <string name="preparing_n_fmt">Preparazione di %1$d file…</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
     <string name="pro">Pro</string>
     <string name="pro_active">PhotoVideoBackup Pro è attivo</string>
     <string name="pro_active_detail">Grazie per il tuo supporto!</string>
@@ -272,6 +281,7 @@
     <string name="run">Avvia</string>
     <string name="running">In esecuzione</string>
     <string name="save">Salva</string>
+    <string name="saved_to_fmt">Salvato in: %1$s</string>
     <string name="select">Seleziona</string>
     <string name="select_all">Seleziona tutto</string>
     <string name="select_log_hint">Seleziona solo i tuoi video in LOG da gradare.</string>

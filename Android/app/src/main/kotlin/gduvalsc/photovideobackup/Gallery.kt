@@ -9,6 +9,8 @@ import android.os.Build
 import android.provider.MediaStore
 import androidx.core.content.ContextCompat
 import gduvalsc.pvb.core.DeviceType
+import gduvalsc.pvb.core.Diag
+import gduvalsc.pvb.core.GalleryAccess
 import gduvalsc.pvb.core.MediaFile
 import java.io.IOException
 
@@ -23,6 +25,8 @@ object Gallery {
     fun permissions(): Array<String> = buildList {
         if (Build.VERSION.SDK_INT >= 33) {
             add(Manifest.permission.READ_MEDIA_IMAGES); add(Manifest.permission.READ_MEDIA_VIDEO)
+            // Android 14 recommends asking for it with the others: the user may then pick "Select photos".
+            if (Build.VERSION.SDK_INT >= 34) add(Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED)
         } else add(Manifest.permission.READ_EXTERNAL_STORAGE)
         add(Manifest.permission.ACCESS_MEDIA_LOCATION)
     }.toTypedArray()
@@ -38,6 +42,14 @@ object Gallery {
         else -> granted(context, Manifest.permission.READ_EXTERNAL_STORAGE)
     }
 
+    /** The user chose "Select photos": only those are visible, and only those would be backed up. */
+    fun isLimited(context: Context): Boolean = GalleryAccess.isLimited(
+        Build.VERSION.SDK_INT,
+        granted(context, Manifest.permission.READ_MEDIA_IMAGES),
+        granted(context, Manifest.permission.READ_MEDIA_VIDEO),
+        Build.VERSION.SDK_INT >= 34 && granted(context, Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED),
+    )
+
     private fun canReadOriginals(context: Context) = granted(context, Manifest.permission.ACCESS_MEDIA_LOCATION)
 
     /**
@@ -46,6 +58,7 @@ object Gallery {
      *   re-backed-up as a gallery item.
      */
     fun scan(context: Context, excludeRelativePaths: List<String> = emptyList(), onProgress: (Int) -> Unit): List<MediaFile> {
+        if (isLimited(context)) Diag.write("[GALLERY_ACCESS] limited")
         val originals = canReadOriginals(context)
         val resolver = context.contentResolver
         val collection = MediaStore.Files.getContentUri("external")
