@@ -1,0 +1,4 @@
+Nouveautés de la 2.8.3 :
+• Première sauvegarde : la demande d'accès aux photos s'affiche désormais correctement (sous Android 13+, elle pouvait être ignorée et afficher une erreur). L'erreur propose maintenant un bouton Réglages.
+• Meilleur affichage sur petits écrans (façade des pliables) : bienvenue, écran Sauvegardes vide, confirmation, résultat affiché en premier.
+• Mise en page et barre d'onglets plus larges sur tablette en paysage.

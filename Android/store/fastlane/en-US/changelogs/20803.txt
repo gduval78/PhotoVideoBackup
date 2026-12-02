@@ -1,0 +1,4 @@
+New in 2.8.3:
+• First backup: the photo access request now appears correctly (on Android 13+ it could be skipped and show an error). The error now has a Settings button.
+• Better on small screens (foldable cover displays): welcome, empty Backups screen, backup confirmation, result shown first.
+• Wider layout and tab bar on landscape tablets.

@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -41,14 +42,32 @@ import gduvalsc.photovideobackup.R
 /** Widest a screen's content gets: on a tablet it is centred instead of stretched to the bezels. */
 private val MaxContentWidth = 640.dp
 
+/** Landscape tablets (and any window wider than tall and 900 dp+) get a wider column than portrait. */
+@Composable
+internal fun contentMaxWidth(): androidx.compose.ui.unit.Dp {
+    val c = androidx.compose.ui.platform.LocalConfiguration.current
+    return if (c.screenWidthDp > c.screenHeightDp && c.screenWidthDp >= 900) 840.dp else MaxContentWidth
+}
+
 /** Centres [content] in a column at most [MaxContentWidth] wide, clear of side cutouts. */
 @Composable
 private fun CenteredContent(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Box(
         modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)),
         contentAlignment = Alignment.TopCenter,
-    ) { Box(Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) { content() } }
+    ) { Box(Modifier.widthIn(max = contentMaxWidth()).fillMaxSize()) { content() } }
 }
+
+/**
+ * Screen-level chrome switches. [hideTabs] is raised by full-screen confirmations ("Ready to back up?") so the
+ * tab bar does not eat the height of a small screen (razr cover display, ~400 dp tall, 2026-12-02 test).
+ */
+internal object Chrome {
+    var hideTabs by mutableStateOf(false)
+}
+
+/** Below this height (dp) a screen is "short": razr cover display, phone in landscape. */
+internal val ShortHeight = 480.dp
 
 private enum class Tab { BACKUP, BROWSE, HISTORY, SETTINGS }
 
@@ -91,15 +110,15 @@ fun AppRoot() {
         } else {
             Scaffold(
                 bottomBar = {
-                    NavigationBar {
+                    if (!Chrome.hideTabs) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { NavigationBar(Modifier.widthIn(max = contentMaxWidth())) {
                         NavigationBarItem(tab == Tab.BACKUP, { tab = Tab.BACKUP }, { Icon(Icons.Default.Storage, null) }, label = { Text(stringResource(R.string.tab_backups)) })
                         NavigationBarItem(tab == Tab.BROWSE, { tab = Tab.BROWSE }, { Icon(Icons.Default.FolderOpen, null) }, label = { Text(stringResource(R.string.tab_browse)) })
                         NavigationBarItem(tab == Tab.HISTORY, { tab = Tab.HISTORY }, { Icon(Icons.Default.History, null) }, label = { Text(stringResource(R.string.history)) })
                         NavigationBarItem(tab == Tab.SETTINGS, { tab = Tab.SETTINGS }, { Icon(Icons.Default.Settings, null) }, label = { Text(stringResource(R.string.settings)) })
-                    }
+                    } }
                 },
             ) { inner: PaddingValues ->
-                CenteredContent(Modifier.padding(inner).statusBarsPadding()) {
+                CenteredContent(Modifier.padding(inner).statusBarsPadding().then(if (Chrome.hideTabs) Modifier.navigationBarsPadding() else Modifier)) {
                     when (tab) {
                         Tab.BACKUP -> BackupsScreen(
                             onPaywall = { page = Page.Paywall },

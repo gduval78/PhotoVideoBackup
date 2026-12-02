@@ -1,0 +1,4 @@
+Neu in 2.8.3:
+• Erste Sicherung: Die Anfrage zum Foto-Zugriff erscheint jetzt korrekt (unter Android 13+ konnte sie übersprungen werden und einen Fehler anzeigen). Der Fehler bietet nun eine Schaltfläche „Einstellungen“.
+• Besser auf kleinen Displays (Außendisplay von Faltgeräten): Willkommen, leerer Sicherungen-Bildschirm, Bestätigung, Ergebnis zuerst.
+• Breiteres Layout und Tab-Leiste auf Tablets im Querformat.

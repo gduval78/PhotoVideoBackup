@@ -1,0 +1,4 @@
+Novidades da 2.8.3:
+• Primeira cópia: o pedido de acesso às fotos aparece agora corretamente (no Android 13+ podia ser ignorado e mostrar um erro). O erro oferece agora um botão Definições.
+• Melhor em ecrãs pequenos (ecrã exterior de dobráveis): boas-vindas, ecrã de cópias vazio, confirmação, resultado mostrado primeiro.
+• Disposição e barra de separadores mais largas em tablets na horizontal.

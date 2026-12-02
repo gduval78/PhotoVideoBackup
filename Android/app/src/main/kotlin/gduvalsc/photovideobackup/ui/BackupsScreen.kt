@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -113,7 +115,13 @@ fun BackupsScreen(onPaywall: () -> Unit, onNewBackup: () -> Unit, onProfileSetti
     LaunchedEffect(Unit) { AppState.refresh(context) }
     LaunchedEffect(running, profiles.size) { if (!running) AppState.refresh(context) }
 
-    val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    // Android shows ONE permission dialog at a time: launching the gallery request right after the notification
+    // one cancelled it, which read as a refusal ("Allow access to your photos…") on a fresh install (found 2026-12-02).
+    // So the gallery request waits for the notification answer.
+    var afterNotif by remember { mutableStateOf<(() -> Unit)?>(null) }
+    val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        val next = afterNotif; afterNotif = null; next?.invoke()
+    }
     var pendingGalleryProfile by remember { mutableStateOf<String?>(null) }
     val galleryPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         val id = pendingGalleryProfile; pendingGalleryProfile = null
@@ -183,12 +191,17 @@ fun BackupsScreen(onPaywall: () -> Unit, onNewBackup: () -> Unit, onProfileSetti
     fun run(p: BackupProfile) {
         if (!ProfileRules.isAllowed(ProfileStore.indexOf(p.id), Pro.isPro)) { onPaywall(); return }
         guarded(p) {
-            if (Build.VERSION.SDK_INT >= 33 && Prefs.onboardingDone) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-            if (p.source.isGallery && !Gallery.canRead(context)) { pendingGalleryProfile = p.id; galleryPermission.launch(Gallery.permissions()) }
-            else BackupController.start(context, SourceRequest(p.id))
+            val go = {
+                if (p.source.isGallery && !Gallery.canRead(context)) { pendingGalleryProfile = p.id; galleryPermission.launch(Gallery.permissions()) }
+                else BackupController.start(context, SourceRequest(p.id))
+            }
+            val askNotif = Build.VERSION.SDK_INT >= 33 && Prefs.onboardingDone &&
+                androidx.core.content.ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+            if (askNotif) { afterNotif = go; notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS) } else go()
         }
     }
 
+    val shortScreen = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp.dp < ShortHeight
     var renaming by remember { mutableStateOf<BackupProfile?>(null) }
     var deleting by remember { mutableStateOf<BackupProfile?>(null) }
     var renameText by remember { mutableStateOf("") }
@@ -199,17 +212,28 @@ fun BackupsScreen(onPaywall: () -> Unit, onNewBackup: () -> Unit, onProfileSetti
             IconButton(onClick = onNewBackup, enabled = !running) { Icon(Icons.Default.Add, stringResource(R.string.new_backup)) }
         }
         if (profiles.isEmpty()) {
-            Column(Modifier.weight(1f).fillMaxWidth().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(Icons.Default.Storage, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.primary)
-                Spacer(Modifier.size(12.dp))
-                Text(stringResource(R.string.create_first_backup), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-                Text(stringResource(R.string.create_first_backup_hint), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.size(16.dp))
-                Button(onClick = onNewBackup) { Icon(Icons.Default.Add, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.new_backup)) }
+            // Scrollable: on a short screen (razr cover display) the button was out of reach and not scrollable.
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+                val short = maxHeight < ShortHeight
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(if (short) 16.dp else 32.dp),
+                    verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    if (!short) {
+                        Icon(Icons.Default.Storage, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.primary)
+                        Spacer(Modifier.size(12.dp))
+                    }
+                    Text(stringResource(R.string.create_first_backup), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+                    Text(stringResource(R.string.create_first_backup_hint), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.size(if (short) 8.dp else 16.dp))
+                    Button(onClick = onNewBackup) { Icon(Icons.Default.Add, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.new_backup)) }
+                }
             }
             if (!running) ui.banner?.let { b -> BannerCard(b) }
         } else {
             LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 16.dp)) {
+                // Short screen: the result of the last backup (the most useful part) comes first, not under the cards.
+                if (!running && shortScreen) ui.banner?.let { b -> item { BannerCard(b) } }
                 item { limitedCard() }
                 items(profiles, key = { it.id }) { p ->
                     val conn = AppState.connection(p)
@@ -229,7 +253,7 @@ fun BackupsScreen(onPaywall: () -> Unit, onNewBackup: () -> Unit, onProfileSetti
                         onDelete = { deleting = p },
                     )
                 }
-                if (!running) ui.banner?.let { b -> item { BannerCard(b) } }
+                if (!running && !shortScreen) ui.banner?.let { b -> item { BannerCard(b) } }
             }
         }
         if (running) ProgressCard(ui)
@@ -283,6 +307,13 @@ fun BackupsScreen(onPaywall: () -> Unit, onNewBackup: () -> Unit, onProfileSetti
             title = { Text(stringResource(R.string.backup_error)) },
             text = { Text(msgText(err)) },
             confirmButton = { TextButton(onClick = { BackupController.dismissError() }) { Text(stringResource(R.string.ok)) } },
+            // Photos permission refused (or the system can no longer ask): without this link the user is stuck (2026-12-02 test).
+            dismissButton = if (err.res == R.string.err_gallery_permission) ({
+                TextButton(onClick = {
+                    BackupController.dismissError()
+                    context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
+                }) { Text(stringResource(R.string.settings)) }
+            }) else null,
         )
     }
 }
@@ -331,7 +362,7 @@ private fun ProfileCard(
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(profile.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text("$sourceName → $destinations", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text("$sourceName → $destinations", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f) 4 else 2, overflow = TextOverflow.Ellipsis)
                 when {
                     conn == null -> {}
                     !conn.isConnected -> Text(stringResource(R.string.not_connected), style = MaterialTheme.typography.bodySmall, color = Tone.warn)

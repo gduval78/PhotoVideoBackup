@@ -98,6 +98,9 @@ fun BackupSummaryDialog(profile: BackupProfile, conn: ProfileConnection?, onDism
     // Drawn inside the activity (not in a Dialog window): a dialog window gets no system-bar insets, so on
     // a tablet with a taskbar the bottom button was hidden. The host screen already pads the system bars.
     androidx.activity.compose.BackHandler(onBack = onDismiss)
+    // Full-screen confirmation: no tab bar underneath (it ate the height of a short screen and left a mismatched strip on tablets).
+    androidx.compose.runtime.DisposableEffect(Unit) { Chrome.hideTabs = true; onDispose { Chrome.hideTabs = false } }
+    val short = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp.dp < ShortHeight
     run {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Scaffold(
@@ -110,19 +113,19 @@ fun BackupSummaryDialog(profile: BackupProfile, conn: ProfileConnection?, onDism
                     )
                 },
                 bottomBar = {
-                    Surface(tonalElevation = 3.dp) {
+                    if (!short) Surface(tonalElevation = 3.dp) {
                         androidx.compose.foundation.layout.Box(
                             Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Button(onClick = onStart, Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)) { Text(stringResource(R.string.start_backup)) }
+                            Button(onClick = onStart, Modifier.widthIn(max = contentMaxWidth()).fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)) { Text(stringResource(R.string.start_backup)) }
                         }
                     }
                 },
             ) { pad ->
                 androidx.compose.foundation.layout.Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(
-                    Modifier.widthIn(max = 640.dp).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                    Modifier.widthIn(max = contentMaxWidth()).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     Text(profile.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -135,6 +138,7 @@ fun BackupSummaryDialog(profile: BackupProfile, conn: ProfileConnection?, onDism
                         if (power.warning) Warn(R.string.not_charging_warning)
                     }
                     if (dests.any { it.warning }) Warn(R.string.dest_on_device_warning)
+                    if (short) Button(onClick = onStart, Modifier.fillMaxWidth()) { Text(stringResource(R.string.start_backup)) }
                 }
                 }
             }

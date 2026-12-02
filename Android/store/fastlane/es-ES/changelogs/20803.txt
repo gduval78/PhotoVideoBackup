@@ -1,0 +1,4 @@
+Novedades de la 2.8.3:
+• Primera copia: la solicitud de acceso a las fotos ahora aparece correctamente (en Android 13+ podía omitirse y mostrar un error). El error ahora ofrece un botón Ajustes.
+• Mejor en pantallas pequeñas (pantalla exterior de plegables): bienvenida, pantalla de copias vacía, confirmación, resultado al principio.
+• Diseño y barra de pestañas más anchos en tabletas en horizontal.

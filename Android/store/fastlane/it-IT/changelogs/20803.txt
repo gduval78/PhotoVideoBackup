@@ -1,0 +1,4 @@
+Novità della 2.8.3:
+• Primo backup: la richiesta di accesso alle foto ora compare correttamente (su Android 13+ poteva essere saltata e mostrare un errore). L'errore ora offre un pulsante Impostazioni.
+• Migliore sui display piccoli (schermo esterno dei pieghevoli): benvenuto, schermata Backup vuota, conferma, risultato mostrato per primo.
+• Layout e barra delle schede più larghi sui tablet in orizzontale.

@@ -67,9 +67,11 @@ Sauvegarde fiable, vérifiée par SHA-256, des photos et vidéos d'un iPhone (ph
 | 2.7.1 | 18/11 | Modèles SD → NAS, détection des dossiers cloud, badge de transfert, « seulement sur secteur » |
 | **2.8.0** | 19–20/11 | **WebDAV (Nextcloud, pCloud…), éditeur unique Dossier/Serveur, parité Android.** Build iOS 57 / Android 20801 |
 | **2.8.2** | 27/11 | **Retours du test fermé 2.7.1 :** accès limité aux photos signalé, ligne « Saved to », lien Politique de confidentialité, nouveau texte d'accueil, journal de diagnostic uniquement dans Réglages (iOS), correctifs barres système et tablettes (Android). Build iOS 58 / Android 20802 ; 2.8.1 sautée |
+| **2.8.3** | 02/12 | **Android seul (patch) :** demande d'accès aux photos enchaînée après celle des notifications (Android 13+), bouton Réglages en cas de refus, correctifs petits écrans (façade de pliable) et tablette paysage (colonne 840 dp). Android 20803 ; iOS reste 2.8.2 |
 
-## 6. État au 27/11/2026
+## 6. État au 02/12/2026
 
+- **2.8.3** : Android 20803 en test fermé (alpha) Play, Android seul (règle des patchs) ; iOS reste en 2.8.2. Correctifs d'interface issus d'un test sur émulateurs razr façade / razr intérieur / tablette. Guide inchangé, pas de nouvelle capture.
 - **2.8.2** : iOS build 58 en TestFlight, Android 20802 en test fermé Play (2.8.0 et 2.8.2 : mêmes fonctions de base, 2.8.1 jamais publiée). Aucun envoi aux stores publics.
 - **2.8.0** : en TestFlight et en test fermé Play uniquement. Depuis le 27/11/2026, une livraison est une transaction : build + guide publié (push de `main`) + support (tags `release-*`), y compris pour TestFlight et les tests fermés.
 - **Non validé en conditions réelles** : WebDAV sur Synology, Hetzner et ownCloud ; Android avec un vrai serveur WebDAV sur téléphone ; sauvegarde SD → NAS réelle depuis un profil ; détection iCloud/Google Drive sur un vrai appareil.
@@ -78,7 +80,7 @@ Sauvegarde fiable, vérifiée par SHA-256, des photos et vidéos d'un iPhone (ph
 
 ## 7. Prochaines étapes / points ouverts
 
-- Sortie 2.8.x : reprendre les captures d'écran obsolètes (accueil, Réglages › À propos, Sauvegardes avec carte « Accès limité », bandeau de fin), puis passer la `version_line`, lancer `build_site.py --snapshot 2.8 --freeze`, poser les tags `release-ios-2.8.2` / `release-android-2.8.2`, publier le guide.
+- Sortie 2.8.x : reprendre les captures d'écran obsolètes (accueil, Réglages › À propos, Sauvegardes avec carte « Accès limité », bandeau de fin), puis passer la `version_line`, lancer `build_site.py --snapshot 2.8 --freeze`, poser les tags `release-ios-2.8.2` / `release-android-2.8.2` / `release-android-2.8.3`, publier le guide.
 - Faire relire par des natifs ja, ko, hi, ar et zh-Hant.
 - Décider d'une variante pt-BR (et es-MX) à partir des statistiques de territoires.
 - Non encore fait pour WebDAV : étalonnage LUT, `http` sur adresses privées, nettoyage des envois fragmentés Nextcloud abandonnés.
